@@ -13,17 +13,17 @@ class DispatchPage extends StatefulWidget {
 class _DispatchPageState extends State<DispatchPage> {
   final Set<int> _dismissedIds = {};
 
-  List<CareAppointment> _openRequests(List<CareAppointment> appointments) {
+  List<ActiveCareVisit> _openRequests(List<ActiveCareVisit> activeCareVisits) {
     final now = DateTime.now();
-    return appointments.where((appointment) {
-      return appointment.status == 'Pending' &&
-          appointment.requestedStart.isAfter(now) &&
-          !_dismissedIds.contains(appointment.id);
+    return activeCareVisits.where((activeCareVisit) {
+      return activeCareVisit.status == 'Pending' &&
+          activeCareVisit.requestedStart.isAfter(now) &&
+          !_dismissedIds.contains(activeCareVisit.id);
     }).toList()..sort((a, b) => a.requestedStart.compareTo(b.requestedStart));
   }
 
-  void _accept(CareAppointment appointment) {
-    if (!CareAppointmentStore.accept(appointment.id)) return;
+  void _accept(ActiveCareVisit activeCareVisit) {
+    if (!ActiveCareVisitStore.accept(activeCareVisit.id)) return;
     final translate = CarePulseScope.of(context).translate;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -50,10 +50,10 @@ class _DispatchPageState extends State<DispatchPage> {
       backgroundColor: state.backgroundColor,
       body: SafeArea(
         top: false,
-        child: ValueListenableBuilder<List<CareAppointment>>(
-          valueListenable: CareAppointmentStore.appointments,
-          builder: (context, appointments, _) {
-            final requests = _openRequests(appointments);
+        child: ValueListenableBuilder<List<ActiveCareVisit>>(
+          valueListenable: ActiveCareVisitStore.activeCareVisits,
+          builder: (context, activeCareVisits, _) {
+            final requests = _openRequests(activeCareVisits);
             return SingleChildScrollView(
               padding: const EdgeInsets.all(24),
               child: Center(
@@ -83,7 +83,7 @@ class _DispatchPageState extends State<DispatchPage> {
                       const SizedBox(height: 8),
                       Text(
                         state.translate(
-                          'Review upcoming care requests from the temporary appointment list.',
+                          'Review upcoming care requests from the temporary active care visit list.',
                         ),
                         style: TextStyle(color: muted, height: 1.5),
                       ),
@@ -201,7 +201,7 @@ class _DispatchCard extends StatelessWidget {
     required this.onDecline,
   });
 
-  final CareAppointment request;
+  final ActiveCareVisit request;
   final CarePulseState state;
   final Color foreground;
   final Color muted;

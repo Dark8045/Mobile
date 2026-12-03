@@ -46,7 +46,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
   String _addressLabel = 'Home';
   int _severity = 2;
   bool _submitted = false;
-  int? _submittedAppointmentId;
+  int? _submittedActiveCareVisitId;
 
   @override
   void dispose() {
@@ -81,7 +81,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
       final service = _service;
       final requestedStart = _requestedStart;
       if (service == null || requestedStart == null || !_hasValidStart) return;
-      final appointment = CareAppointmentStore.add(
+      final activeCareVisit = ActiveCareVisitStore.add(
         service: service,
         requestedStart: requestedStart,
         durationHours: _duration,
@@ -95,7 +95,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
       );
       setState(() {
         _submitted = true;
-        _submittedAppointmentId = appointment.id;
+        _submittedActiveCareVisitId = activeCareVisit.id;
       });
       return;
     }
@@ -222,7 +222,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
                                   children: [
                                     Expanded(
                                       flex: 7,
-                                      child: _bookingForm(
+                                      child: _activeCareVisitForm(
                                         state,
                                         foreground,
                                         muted,
@@ -236,7 +236,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
                                   ],
                                 )
                               else ...[
-                                _bookingForm(state, foreground, muted),
+                                _activeCareVisitForm(state, foreground, muted),
                                 const SizedBox(height: 18),
                                 _summary(state, foreground, muted),
                               ],
@@ -257,7 +257,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          state.translate('PATIENT / NEW BOOKING'),
+          state.translate('PATIENT / NEW ACTIVE CARE VISIT'),
           style: TextStyle(
             color: state.accentColor,
             fontSize: 12,
@@ -278,7 +278,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         const SizedBox(height: 8),
         Text(
           state.translate(
-            'Share what support you need and when. Your request will be added to your temporary appointment list.',
+            'Share what support you need and when. Your request will be added to your temporary active care visit list.',
           ),
           style: TextStyle(color: muted, height: 1.5),
         ),
@@ -286,7 +286,11 @@ class _RequestCarePageState extends State<RequestCarePage> {
     );
   }
 
-  Widget _bookingForm(CarePulseState state, Color foreground, Color muted) {
+  Widget _activeCareVisitForm(
+    CarePulseState state,
+    Color foreground,
+    Color muted,
+  ) {
     return _Panel(
       state: state,
       child: Form(
@@ -632,7 +636,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         _Hint(
           icon: Icons.visibility_outlined,
           text: state.translate(
-            'Notes are kept only in the temporary in-memory appointment list.',
+            'Notes are kept only in the temporary in-memory active care visit list.',
           ),
           foreground: muted,
           accent: state.accentColor,
@@ -654,7 +658,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            state.translate('BOOKING SUMMARY'),
+            state.translate('ACTIVE CARE VISIT SUMMARY'),
             style: TextStyle(
               color: state.accentColor,
               fontSize: 11,
@@ -739,7 +743,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
           _Hint(
             icon: Icons.event_available,
             text: state.translate(
-              'This preview does not create an appointment or store your details.',
+              'This preview does not create an active care visit or store your details.',
             ),
             foreground: muted,
             accent: state.accentColor,
@@ -792,9 +796,9 @@ class _RequestCarePageState extends State<RequestCarePage> {
             FilledButton.icon(
               onPressed: () =>
                   Navigator.of(context)
-                      .pushReplacementNamed('/my-appointments'),
+                      .pushReplacementNamed('/my-active-care-visits'),
               icon: const Icon(Icons.event_available),
-              label: Text(state.translate('View appointments')),
+              label: Text(state.translate('View active care visits')),
               style: FilledButton.styleFrom(
                 backgroundColor: state.accentColor,
                 foregroundColor: foreground,
@@ -806,7 +810,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Appointment #${_submittedAppointmentId ?? ''}',
+              'Active care visit #${_submittedActiveCareVisitId ?? ''}',
               style: TextStyle(color: muted, fontSize: 13),
             ),
           ],

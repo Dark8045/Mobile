@@ -107,7 +107,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('request care is available as a local booking form', (
+  testWidgets('request care is available as a local active care visit form', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const CarePulseApp());
@@ -138,12 +138,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('appointments reads and updates the temporary request list', (
+  testWidgets('active care visits read and update the temporary request list', (
     WidgetTester tester,
   ) async {
-    CareAppointmentStore.clearForTesting();
-    addTearDown(CareAppointmentStore.clearForTesting);
-    final appointment = CareAppointmentStore.add(
+    ActiveCareVisitStore.clearForTesting();
+    addTearDown(ActiveCareVisitStore.clearForTesting);
+    final activeCareVisit = ActiveCareVisitStore.add(
       service: 'Personal care',
       requestedStart: DateTime.now().add(const Duration(days: 1)),
       durationHours: 2,
@@ -161,7 +161,7 @@ void main() {
     await tester.tap(find.byTooltip('Open navigation'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 350));
-    await tester.tap(find.text('My appointments').last);
+    await tester.tap(find.text('My active care visits').last);
     await tester.pump();
     await tester.pumpAndSettle();
 
@@ -173,21 +173,24 @@ void main() {
     await tester.tap(find.text('Cancel request'));
     await tester.pumpAndSettle();
 
-    expect(CareAppointmentStore.appointments.value.single.status, 'Cancelled');
+    expect(
+      ActiveCareVisitStore.activeCareVisits.value.single.status,
+      'Cancelled',
+    );
     await tester.tap(find.textContaining('Canceled'));
     await tester.pump();
     expect(find.text('Personal care'), findsOneWidget);
     expect(find.text('Cancelled'), findsOneWidget);
-    expect(appointment.id, 1);
+    expect(activeCareVisit.id, 1);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('dispatch reads and accepts a temporary appointment', (
+  testWidgets('dispatch reads and accepts a temporary active care visit', (
     WidgetTester tester,
   ) async {
-    CareAppointmentStore.clearForTesting();
-    addTearDown(CareAppointmentStore.clearForTesting);
-    final request = CareAppointmentStore.add(
+    ActiveCareVisitStore.clearForTesting();
+    addTearDown(ActiveCareVisitStore.clearForTesting);
+    final request = ActiveCareVisitStore.add(
       service: 'Medication support',
       requestedStart: DateTime.now().add(const Duration(days: 2)),
       durationHours: 1.5,
@@ -215,8 +218,11 @@ void main() {
     await tester.tap(find.text('Accept'));
     await tester.pump();
 
-    expect(CareAppointmentStore.appointments.value.single.id, request.id);
-    expect(CareAppointmentStore.appointments.value.single.status, 'Accepted');
+    expect(ActiveCareVisitStore.activeCareVisits.value.single.id, request.id);
+    expect(
+      ActiveCareVisitStore.activeCareVisits.value.single.status,
+      'Accepted',
+    );
     expect(find.text('0 open requests'), findsOneWidget);
     expect(
       find.text(

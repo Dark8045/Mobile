@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
-class CareAppointment {
-  const CareAppointment({
+class ActiveCareVisit {
+  const ActiveCareVisit({
     required this.id,
     required this.service,
     required this.requestedStart,
@@ -29,8 +29,8 @@ class CareAppointment {
   final int severity;
   final String status;
 
-  CareAppointment copyWith({String? status}) {
-    return CareAppointment(
+  ActiveCareVisit copyWith({String? status}) {
+    return ActiveCareVisit(
       id: id,
       service: service,
       requestedStart: requestedStart,
@@ -47,14 +47,14 @@ class CareAppointment {
   }
 }
 
-class CareAppointmentStore {
-  CareAppointmentStore._();
+class ActiveCareVisitStore {
+  ActiveCareVisitStore._();
 
-  static final ValueNotifier<List<CareAppointment>> appointments =
-      ValueNotifier<List<CareAppointment>>([]);
+  static final ValueNotifier<List<ActiveCareVisit>> activeCareVisits =
+      ValueNotifier<List<ActiveCareVisit>>([]);
   static int _nextId = 1;
 
-  static CareAppointment add({
+  static ActiveCareVisit add({
     required String service,
     required DateTime requestedStart,
     required double durationHours,
@@ -66,7 +66,7 @@ class CareAppointmentStore {
     required String medicalNotes,
     required int severity,
   }) {
-    final appointment = CareAppointment(
+    final activeCareVisit = ActiveCareVisit(
       id: _nextId++,
       service: service,
       requestedStart: requestedStart,
@@ -80,8 +80,8 @@ class CareAppointmentStore {
       severity: severity,
       status: 'Pending',
     );
-    appointments.value = [...appointments.value, appointment];
-    return appointment;
+    activeCareVisits.value = [...activeCareVisits.value, activeCareVisit];
+    return activeCareVisit;
   }
 
   static bool cancel(int id) {
@@ -93,19 +93,19 @@ class CareAppointmentStore {
   }
 
   static bool updateStatus(int id, String status) {
-    final index = appointments.value.indexWhere(
-      (appointment) => appointment.id == id,
+    final index = activeCareVisits.value.indexWhere(
+      (activeCareVisit) => activeCareVisit.id == id,
     );
     if (index == -1) return false;
-    final updated = [...appointments.value];
+    final updated = [...activeCareVisits.value];
     updated[index] = updated[index].copyWith(status: status);
-    appointments.value = updated;
+    activeCareVisits.value = updated;
     return true;
   }
 
   @visibleForTesting
   static void clearForTesting() {
-    appointments.value = [];
+    activeCareVisits.value = [];
     _nextId = 1;
   }
 }

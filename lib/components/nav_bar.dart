@@ -19,7 +19,11 @@ class CarePulseNavBar extends StatelessWidget {
       _NavLink('Home', '/', Icons.home),
       _NavLink('Anatomy', '/AN', Icons.biotech),
       _NavLink('Request care', '/request-care', Icons.medical_services),
-      _NavLink('My appointments', '/my-appointments', Icons.event_available),
+      _NavLink(
+        'My active care visits',
+        '/my-active-care-visits',
+        Icons.event_available,
+      ),
       _NavLink('Care dispatch', '/dispatch', Icons.playlist_add_check),
       if (role == 'Patient') ...[
         _NavLink(

@@ -10,7 +10,7 @@ import 'pages/about.dart';
 import 'pages/dispatch.dart';
 import 'pages/home.dart';
 import 'pages/login.dart';
-import 'pages/my_appointments.dart';
+import 'pages/my_active_care_visits.dart';
 import 'pages/register.dart';
 import 'pages/request_care.dart';
 import 'pages/settings.dart';
@@ -58,7 +58,7 @@ class _CarePulseAppState extends State<CarePulseApp> {
     if (path == '/L') return const LoginPage();
     if (path == '/RG') return const RegisterPage();
     if (path == '/request-care') return const RequestCarePage();
-    if (path == '/my-appointments') return const MyAppointmentsPage();
+    if (path == '/my-active-care-visits') return const MyActiveCareVisitsPage();
     if (path == '/dispatch') return const DispatchPage();
 
     const titles = <String, String>{
@@ -70,7 +70,7 @@ class _CarePulseAppState extends State<CarePulseApp> {
       '/admin/users': 'User management',
       '/admin/dashboard': 'Safety operations',
       '/request-care': 'Request care',
-      '/my-appointments': 'My appointments',
+      '/my-active-care-visits': 'My active care visits',
       '/medical-profile': 'Medical profile',
       '/caregiver/service-zones': 'Coverage & availability',
       '/medications': 'Medications',

@@ -3,32 +3,32 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../data.dart';
 
-enum _AppointmentFilter { upcoming, past, canceled }
+enum _ActiveCareVisitFilter { upcoming, past, canceled }
 
-class MyAppointmentsPage extends StatefulWidget {
-  const MyAppointmentsPage({super.key});
+class MyActiveCareVisitsPage extends StatefulWidget {
+  const MyActiveCareVisitsPage({super.key});
 
   @override
-  State<MyAppointmentsPage> createState() => _MyAppointmentsPageState();
+  State<MyActiveCareVisitsPage> createState() => _MyActiveCareVisitsPageState();
 }
 
-class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
-  _AppointmentFilter _filter = _AppointmentFilter.upcoming;
+class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
+  _ActiveCareVisitFilter _filter = _ActiveCareVisitFilter.upcoming;
 
-  List<CareAppointment> _filtered(
-    List<CareAppointment> appointments,
-    _AppointmentFilter filter,
+  List<ActiveCareVisit> _filtered(
+    List<ActiveCareVisit> activeCareVisits,
+    _ActiveCareVisitFilter filter,
   ) {
     final now = DateTime.now();
-    return appointments.where((appointment) {
-      final canceled = appointment.status == 'Cancelled';
+    return activeCareVisits.where((activeCareVisit) {
+      final canceled = activeCareVisit.status == 'Cancelled';
       final past =
-          appointment.status == 'Completed' ||
-          appointment.requestedStart.isBefore(now);
+          activeCareVisit.status == 'Completed' ||
+          activeCareVisit.requestedStart.isBefore(now);
       return switch (filter) {
-        _AppointmentFilter.upcoming => !past && !canceled,
-        _AppointmentFilter.past => past && !canceled,
-        _AppointmentFilter.canceled => canceled,
+        _ActiveCareVisitFilter.upcoming => !past && !canceled,
+        _ActiveCareVisitFilter.past => past && !canceled,
+        _ActiveCareVisitFilter.canceled => canceled,
       };
     }).toList()..sort((a, b) => a.requestedStart.compareTo(b.requestedStart));
   }
@@ -45,10 +45,10 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
       backgroundColor: state.backgroundColor,
       body: SafeArea(
         top: false,
-        child: ValueListenableBuilder<List<CareAppointment>>(
-          valueListenable: CareAppointmentStore.appointments,
-          builder: (context, appointments, _) {
-            final filtered = _filtered(appointments, _filter);
+        child: ValueListenableBuilder<List<ActiveCareVisit>>(
+          valueListenable: ActiveCareVisitStore.activeCareVisits,
+          builder: (context, activeCareVisits, _) {
+            final filtered = _filtered(activeCareVisits, _filter);
             return SingleChildScrollView(
               padding: const EdgeInsets.all(24),
               child: Center(
@@ -68,7 +68,7 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        state.translate('My appointments'),
+                        state.translate('My active care visits'),
                         style: TextStyle(
                           color: foreground,
                           fontSize: 34,
@@ -97,8 +97,12 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
                             foreground: foreground,
                             muted: muted,
                             counts: {
-                              for (final filter in _AppointmentFilter.values)
-                                filter: _filtered(appointments, filter).length,
+                              for (final filter
+                                  in _ActiveCareVisitFilter.values)
+                                filter: _filtered(
+                                  activeCareVisits,
+                                  filter,
+                                ).length,
                             },
                             onSelected: (filter) =>
                                 setState(() => _filter = filter),
@@ -118,7 +122,7 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
                       ),
                       const SizedBox(height: 18),
                       if (filtered.isEmpty)
-                        _EmptyAppointments(
+                        _EmptyActiveCareVisits(
                           filter: _filter,
                           state: state,
                           foreground: foreground,
@@ -128,15 +132,15 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
                         )
                       else
                         ...filtered.map(
-                          (appointment) => Padding(
+                          (activeCareVisit) => Padding(
                             padding: const EdgeInsets.only(bottom: 12),
-                            child: _AppointmentCard(
-                              appointment: appointment,
+                            child: _ActiveCareVisitCard(
+                              activeCareVisit: activeCareVisit,
                               state: state,
                               foreground: foreground,
                               muted: muted,
                               onTap: () => _showDetails(
-                                appointment,
+                                activeCareVisit,
                                 state,
                                 foreground,
                                 muted,
@@ -169,7 +173,7 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Temporary list: appointments are kept in memory and clear when the app restarts.',
+              'Temporary list: active care visits are kept in memory and clear when the app restarts.',
               style: TextStyle(color: foreground, height: 1.4, fontSize: 13),
             ),
           ),
@@ -179,7 +183,7 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
   }
 
   void _showDetails(
-    CareAppointment appointment,
+    ActiveCareVisit activeCareVisit,
     CarePulseState state,
     Color foreground,
     Color muted,
@@ -197,7 +201,7 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  '${state.translate('APPOINTMENT')} #${appointment.id}',
+                  '${state.translate('ACTIVE CARE VISIT')} #${activeCareVisit.id}',
                   style: TextStyle(
                     color: state.accentColor,
                     fontSize: 12,
@@ -207,7 +211,7 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  state.translate(appointment.service),
+                  state.translate(activeCareVisit.service),
                   style: TextStyle(
                     color: foreground,
                     fontSize: 25,
@@ -216,7 +220,7 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
                 ),
                 const SizedBox(height: 12),
                 _StatusBadge(
-                  status: appointment.status,
+                  status: activeCareVisit.status,
                   state: state,
                   foreground: foreground,
                 ),
@@ -225,7 +229,7 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
                   icon: Icons.schedule,
                   label: 'Date and time',
                   value:
-                      '${_dateTime(appointment.requestedStart, state.translate)} · ${_hours(appointment.durationHours)} ${state.translate('hours')}',
+                      '${_dateTime(activeCareVisit.requestedStart, state.translate)} · ${_hours(activeCareVisit.durationHours)} ${state.translate('hours')}',
                   foreground: foreground,
                   muted: muted,
                 ),
@@ -233,7 +237,7 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
                   icon: Icons.location_on_outlined,
                   label: 'Visit location',
                   value:
-                      '${state.translate(appointment.addressLabel)}: ${appointment.streetAddress}, ${appointment.city}',
+                      '${state.translate(activeCareVisit.addressLabel)}: ${activeCareVisit.streetAddress}, ${activeCareVisit.city}',
                   foreground: foreground,
                   muted: muted,
                 ),
@@ -253,29 +257,29 @@ class _MyAppointmentsPageState extends State<MyAppointmentsPage> {
                   foreground: foreground,
                   muted: muted,
                 ),
-                if (appointment.accessInstructions.isNotEmpty)
+                if (activeCareVisit.accessInstructions.isNotEmpty)
                   _DetailLine(
                     icon: Icons.door_front_door_outlined,
                     label: 'Access instructions',
-                    value: appointment.accessInstructions,
+                    value: activeCareVisit.accessInstructions,
                     foreground: foreground,
                     muted: muted,
                   ),
-                if (appointment.medicalNotes.isNotEmpty)
+                if (activeCareVisit.medicalNotes.isNotEmpty)
                   _DetailLine(
                     icon: Icons.health_and_safety_outlined,
                     label: 'Care notes',
                     value:
-                        '${appointment.bodyRegion == null ? '' : state.translate(appointment.bodyRegion!)} · ${appointment.medicalNotes} (${state.translate('severity')} ${appointment.severity}/5)',
+                        '${activeCareVisit.bodyRegion == null ? '' : state.translate(activeCareVisit.bodyRegion!)} · ${activeCareVisit.medicalNotes} (${state.translate('severity')} ${activeCareVisit.severity}/5)',
                     foreground: foreground,
                     muted: muted,
                   ),
-                if (appointment.status != 'Cancelled' &&
-                    appointment.requestedStart.isAfter(DateTime.now())) ...[
+                if (activeCareVisit.status != 'Cancelled' &&
+                    activeCareVisit.requestedStart.isAfter(DateTime.now())) ...[
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     onPressed: () {
-                      CareAppointmentStore.cancel(appointment.id);
+                      ActiveCareVisitStore.cancel(activeCareVisit.id);
                       Navigator.of(sheetContext).pop();
                     },
                     icon: const Icon(Icons.close),
@@ -305,23 +309,23 @@ class _FilterTabs extends StatelessWidget {
     required this.onSelected,
   });
 
-  final _AppointmentFilter selected;
+  final _ActiveCareVisitFilter selected;
   final CarePulseState state;
   final Color foreground;
   final Color muted;
-  final Map<_AppointmentFilter, int> counts;
-  final ValueChanged<_AppointmentFilter> onSelected;
+  final Map<_ActiveCareVisitFilter, int> counts;
+  final ValueChanged<_ActiveCareVisitFilter> onSelected;
 
   @override
   Widget build(BuildContext context) {
     const labels = {
-      _AppointmentFilter.upcoming: 'Upcoming',
-      _AppointmentFilter.past: 'Past',
-      _AppointmentFilter.canceled: 'Canceled',
+      _ActiveCareVisitFilter.upcoming: 'Upcoming',
+      _ActiveCareVisitFilter.past: 'Past',
+      _ActiveCareVisitFilter.canceled: 'Canceled',
     };
     return Wrap(
       spacing: 18,
-      children: _AppointmentFilter.values.map((filter) {
+      children: _ActiveCareVisitFilter.values.map((filter) {
         final active = selected == filter;
         return TextButton(
           onPressed: () => onSelected(filter),
@@ -347,16 +351,16 @@ class _FilterTabs extends StatelessWidget {
   }
 }
 
-class _AppointmentCard extends StatelessWidget {
-  const _AppointmentCard({
-    required this.appointment,
+class _ActiveCareVisitCard extends StatelessWidget {
+  const _ActiveCareVisitCard({
+    required this.activeCareVisit,
     required this.state,
     required this.foreground,
     required this.muted,
     required this.onTap,
   });
 
-  final CareAppointment appointment;
+  final ActiveCareVisit activeCareVisit;
   final CarePulseState state;
   final Color foreground;
   final Color muted;
@@ -364,7 +368,7 @@ class _AppointmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final date = appointment.requestedStart;
+    final date = activeCareVisit.requestedStart;
     return Material(
       color: state.cardColor,
       borderRadius: BorderRadius.circular(16),
@@ -413,7 +417,7 @@ class _AppointmentCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      state.translate(appointment.service),
+                      state.translate(activeCareVisit.service),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -424,7 +428,7 @@ class _AppointmentCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      '${_dateTime(date, state.translate)} · ${appointment.city}',
+                      '${_dateTime(date, state.translate)} · ${activeCareVisit.city}',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(color: muted, fontSize: 12, height: 1.4),
@@ -434,7 +438,7 @@ class _AppointmentCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               _StatusBadge(
-                status: appointment.status,
+                status: activeCareVisit.status,
                 state: state,
                 foreground: foreground,
               ),
@@ -527,8 +531,8 @@ class _DetailLine extends StatelessWidget {
   }
 }
 
-class _EmptyAppointments extends StatelessWidget {
-  const _EmptyAppointments({
+class _EmptyActiveCareVisits extends StatelessWidget {
+  const _EmptyActiveCareVisits({
     required this.filter,
     required this.state,
     required this.foreground,
@@ -536,7 +540,7 @@ class _EmptyAppointments extends StatelessWidget {
     required this.onRequestCare,
   });
 
-  final _AppointmentFilter filter;
+  final _ActiveCareVisitFilter filter;
   final CarePulseState state;
   final Color foreground;
   final Color muted;
@@ -545,9 +549,9 @@ class _EmptyAppointments extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final message = switch (filter) {
-      _AppointmentFilter.upcoming => 'No upcoming appointments',
-      _AppointmentFilter.past => 'No past appointments',
-      _AppointmentFilter.canceled => 'No canceled appointments',
+      _ActiveCareVisitFilter.upcoming => 'No upcoming active care visits',
+      _ActiveCareVisitFilter.past => 'No past active care visits',
+      _ActiveCareVisitFilter.canceled => 'No canceled active care visits',
     };
     return Container(
       width: double.infinity,
