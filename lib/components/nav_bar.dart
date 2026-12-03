@@ -17,7 +17,6 @@ class CarePulseNavBar extends StatelessWidget {
     final links = <_NavLink>[
       _NavLink('Login', '/L', Icons.login),
       _NavLink('Home', '/', Icons.home),
-      _NavLink('Anatomy', '/AN', Icons.biotech),
       _NavLink('Request care', '/request-care', Icons.medical_services),
       _NavLink(
         'My active care visits',
