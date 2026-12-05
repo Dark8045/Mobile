@@ -47,22 +47,30 @@ class _DispatchPageState extends State<DispatchPage> {
     final muted = foreground.withValues(alpha: 0.68);
 
     return Scaffold(
+
       backgroundColor: state.backgroundColor,
       body: SafeArea(
+
         top: false,
         child: ValueListenableBuilder<List<ActiveCareVisit>>(
+
           valueListenable: ActiveCareVisitStore.activeCareVisits,
           builder: (context, activeCareVisits, _) {
             final requests = _openRequests(activeCareVisits);
             return SingleChildScrollView(
+
               padding: const EdgeInsets.all(24),
               child: Center(
+
                 child: ConstrainedBox(
+
                   constraints: const BoxConstraints(maxWidth: 1120),
                   child: Column(
+
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
+
                         state.translate('CAREGIVER / DISPATCH'),
                         style: TextStyle(
                           color: state.accentColor,
@@ -73,6 +81,7 @@ class _DispatchPageState extends State<DispatchPage> {
                       ),
                       const SizedBox(height: 10),
                       Text(
+
                         state.translate('Available care'),
                         style: TextStyle(
                           color: foreground,
@@ -82,17 +91,23 @@ class _DispatchPageState extends State<DispatchPage> {
                       ),
                       const SizedBox(height: 8),
                       Text(
+
                         state.translate(
                           'Review upcoming care requests from the temporary active care visit list.',
                         ),
                         style: TextStyle(color: muted, height: 1.5),
                       ),
                       const SizedBox(height: 18),
-                      _Notice(state: state, foreground: foreground),
+                      _Notice(
+                        state: state,
+                        foreground: foreground,
+                      ),
                       const SizedBox(height: 18),
                       Row(
+
                         children: [
                           Container(
+
                             width: 9,
                             height: 9,
                             decoration: BoxDecoration(
@@ -110,6 +125,7 @@ class _DispatchPageState extends State<DispatchPage> {
                           ),
                           const SizedBox(width: 12),
                           Expanded(
+
                             child: Text(
                               '${requests.length} ${state.translate(requests.length == 1 ? 'open request' : 'open requests')}',
                               style: TextStyle(
@@ -119,6 +135,7 @@ class _DispatchPageState extends State<DispatchPage> {
                             ),
                           ),
                           TextButton.icon(
+
                             onPressed: () =>
                                 setState(() => _dismissedIds.clear()),
                             icon: const Icon(Icons.refresh, size: 18),
@@ -132,6 +149,7 @@ class _DispatchPageState extends State<DispatchPage> {
                       const SizedBox(height: 12),
                       if (requests.isEmpty)
                         _EmptyDispatch(
+
                           state: state,
                           foreground: foreground,
                           muted: muted,
@@ -139,6 +157,7 @@ class _DispatchPageState extends State<DispatchPage> {
                       else
                         ...requests.map(
                           (request) => _DispatchCard(
+
                             request: request,
                             state: state,
                             foreground: foreground,
@@ -169,6 +188,7 @@ class _Notice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: state.accentColor.withValues(alpha: 0.1),
@@ -176,10 +196,15 @@ class _Notice extends StatelessWidget {
         borderRadius: BorderRadius.circular(13),
       ),
       child: Row(
+
         children: [
-          Icon(Icons.info_outline, color: state.accentColor),
+          Icon(
+            Icons.info_outline,
+            color: state.accentColor,
+          ),
           const SizedBox(width: 10),
           Expanded(
+
             child: Text(
               'Demo dispatch: accepting or declining only changes this app session. No caregiver is notified.',
               style: TextStyle(color: foreground, height: 1.4, fontSize: 13),
@@ -211,6 +236,7 @@ class _DispatchCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -219,21 +245,27 @@ class _DispatchCard extends StatelessWidget {
         border: Border.all(color: state.accentColor.withValues(alpha: 0.22)),
       ),
       child: LayoutBuilder(
+
         builder: (context, constraints) {
           final compact = constraints.maxWidth < 560;
           final requestInfo = Column(
+
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+
                 children: [
                   CircleAvatar(
+
                     radius: 21,
                     backgroundColor: state.accentColor.withValues(alpha: 0.14),
                     child: Icon(Icons.person_outline, color: state.accentColor),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
+
                     child: Column(
+
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
@@ -265,26 +297,31 @@ class _DispatchCard extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Wrap(
+
                 spacing: 18,
                 runSpacing: 10,
                 children: [
                   _Meta(
+
                     icon: Icons.event_available,
                     text: _dateTime(request.requestedStart, state.translate),
                     foreground: muted,
                   ),
                   _Meta(
+
                     icon: Icons.schedule,
                     text:
                         '${_hours(request.durationHours)} ${state.translate('hours')}',
                     foreground: muted,
                   ),
                   _Meta(
+
                     icon: Icons.location_on_outlined,
                     text: request.city,
                     foreground: muted,
                   ),
                   _Meta(
+
                     icon: Icons.person_outline,
                     text: state.translate('Patient request'),
                     foreground: muted,
@@ -294,22 +331,26 @@ class _DispatchCard extends StatelessWidget {
               if (request.medicalNotes.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 Text(
+
                   '${request.bodyRegion == null ? state.translate('Care notes') : state.translate(request.bodyRegion!)}: ${request.medicalNotes}',
                   style: TextStyle(color: foreground, height: 1.4),
                 ),
               ],
               const SizedBox(height: 10),
               Text(
+
                 state.translate('Temporary request from this app session'),
                 style: TextStyle(color: muted, fontSize: 11),
               ),
             ],
           );
           final actions = Wrap(
+
             spacing: 10,
             runSpacing: 8,
             children: [
               FilledButton.icon(
+
                 onPressed: onAccept,
                 icon: const Icon(Icons.check, size: 18),
                 label: Text(state.translate('Accept')),
@@ -319,6 +360,7 @@ class _DispatchCard extends StatelessWidget {
                 ),
               ),
               OutlinedButton.icon(
+
                 onPressed: onDecline,
                 icon: const Icon(Icons.close, size: 18),
                 label: Text(state.translate('Decline')),
@@ -332,11 +374,13 @@ class _DispatchCard extends StatelessWidget {
 
           if (compact) {
             return Column(
+
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [requestInfo, const SizedBox(height: 16), actions],
             );
           }
           return Row(
+
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(child: requestInfo),
@@ -365,9 +409,14 @@ class _Meta extends StatelessWidget {
   Widget build(BuildContext context) {
     final translate = CarePulseScope.of(context).translate;
     return Row(
+
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 16, color: foreground),
+        Icon(
+          icon,
+          size: 16,
+          color: foreground,
+        ),
         const SizedBox(width: 6),
         Text(
           translate(text),
@@ -392,6 +441,7 @@ class _EmptyDispatch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
       decoration: BoxDecoration(
@@ -400,8 +450,13 @@ class _EmptyDispatch extends StatelessWidget {
         border: Border.all(color: state.accentColor.withValues(alpha: 0.2)),
       ),
       child: Column(
+
         children: [
-          Icon(Icons.check_circle_outline, color: state.accentColor, size: 38),
+          Icon(
+            Icons.check_circle_outline,
+            color: state.accentColor,
+            size: 38,
+          ),
           const SizedBox(height: 14),
           Text(
             state.translate('You’re all caught up'),

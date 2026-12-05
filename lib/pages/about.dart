@@ -51,10 +51,13 @@ class AboutPage extends StatelessWidget {
     final accent = state.accentColor;
 
     return Scaffold(
+
       backgroundColor: state.backgroundColor,
       body: SafeArea(
+
         top: false,
         child: LayoutBuilder(
+
           builder: (context, constraints) {
             final horizontalPadding = constraints.maxWidth < 600
                 ? 20.0
@@ -62,6 +65,7 @@ class AboutPage extends StatelessWidget {
                 ? 40.0
                 : 64.0;
             return ListView(
+
               padding: EdgeInsets.fromLTRB(
                 horizontalPadding,
                 28,
@@ -70,12 +74,16 @@ class AboutPage extends StatelessWidget {
               ),
               children: [
                 Center(
+
                   child: ConstrainedBox(
+
                     constraints: const BoxConstraints(maxWidth: 1200),
                     child: Column(
+
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         _HeroCard(
+
                           foreground: foreground,
                           muted: muted,
                           accent: accent,
@@ -83,6 +91,7 @@ class AboutPage extends StatelessWidget {
                         ),
                         const SizedBox(height: 52),
                         _SectionHeading(
+
                           eyebrow: 'What guides us',
                           title: 'A calmer way to arrange care.',
                           description: 'Whether you are arranging support for yourself or offering care to others, the experience should feel clear, respectful, and close to home.',
@@ -92,6 +101,7 @@ class AboutPage extends StatelessWidget {
                         ),
                         const SizedBox(height: 24),
                         LayoutBuilder(
+
                           builder: (context, cardConstraints) {
                             final columns = cardConstraints.maxWidth >= 800
                                 ? 3
@@ -103,13 +113,16 @@ class AboutPage extends StatelessWidget {
                                     (columns - 1) * 16) /
                                 columns;
                             return Wrap(
+
                               spacing: 16,
                               runSpacing: 16,
                               children: [
                                 for (final principle in _principles)
                                   SizedBox(
+
                                     width: cardWidth,
                                     child: _PrincipleCard(
+
                                       principle: principle,
                                       foreground: foreground,
                                       muted: muted,
@@ -124,6 +137,7 @@ class AboutPage extends StatelessWidget {
                         ),
                         const SizedBox(height: 52),
                         Container(
+
                           padding: const EdgeInsets.only(top: 32),
                           decoration: BoxDecoration(
                             border: Border(
@@ -133,6 +147,7 @@ class AboutPage extends StatelessWidget {
                             ),
                           ),
                           child: LayoutBuilder(
+
                             builder: (context, sectionConstraints) {
                               final wide = sectionConstraints.maxWidth >= 760;
                               final heading = _SectionHeading(
@@ -144,6 +159,7 @@ class AboutPage extends StatelessWidget {
                                 compact: true,
                               );
                               final steps = Column(
+
                                 children: [
                                   for (
                                     var index = 0;
@@ -151,6 +167,7 @@ class AboutPage extends StatelessWidget {
                                     index++
                                   )
                                     _StepRow(
+
                                       step: _steps[index],
                                       foreground: foreground,
                                       muted: muted,
@@ -161,9 +178,11 @@ class AboutPage extends StatelessWidget {
                               );
                               if (wide) {
                                 return Row(
+
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     SizedBox(
+
                                       width: sectionConstraints.maxWidth * 0.38,
                                       child: heading,
                                     ),
@@ -173,6 +192,7 @@ class AboutPage extends StatelessWidget {
                                 );
                               }
                               return Column(
+
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   heading,
@@ -214,6 +234,7 @@ class _HeroCard extends StatelessWidget {
     final translate = CarePulseScope.of(context).translate;
     final compact = MediaQuery.sizeOf(context).width < 600;
     return Container(
+
       padding: EdgeInsets.symmetric(
         horizontal: compact ? 26 : 72,
         vertical: compact ? 40 : 76,
@@ -230,9 +251,11 @@ class _HeroCard extends StatelessWidget {
         ],
       ),
       child: Column(
+
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
+
             translate('ABOUT CAREPULSE'),
             style: TextStyle(
               color: accent,
@@ -243,8 +266,10 @@ class _HeroCard extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           ConstrainedBox(
+
             constraints: const BoxConstraints(maxWidth: 720),
             child: Text(
+
               translate('Better care begins at home.'),
               style: TextStyle(
                 color: foreground,
@@ -257,8 +282,10 @@ class _HeroCard extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           ConstrainedBox(
+
             constraints: const BoxConstraints(maxWidth: 680),
             child: Text(
+
               translate(
                 'CarePulse connects people who need dependable in-home support with caregivers who are ready to make a meaningful difference.',
               ),
@@ -271,10 +298,12 @@ class _HeroCard extends StatelessWidget {
           ),
           const SizedBox(height: 28),
           Wrap(
+
             spacing: 12,
             runSpacing: 12,
             children: [
               FilledButton(
+
                 onPressed: () => Navigator.of(context).pushNamed('/RG'),
                 style: FilledButton.styleFrom(
                   backgroundColor: accent,
@@ -287,6 +316,7 @@ class _HeroCard extends StatelessWidget {
                 child: Text(translate('Get started')),
               ),
               OutlinedButton(
+
                 onPressed: () => Navigator.of(context).pushNamed('/L'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: foreground,
@@ -329,9 +359,11 @@ class _SectionHeading extends StatelessWidget {
   Widget build(BuildContext context) {
     final translate = CarePulseScope.of(context).translate;
     return Column(
+
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
+
           translate(eyebrow).toUpperCase(),
           style: TextStyle(
             color: accent,
@@ -342,6 +374,7 @@ class _SectionHeading extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text(
+
           translate(title),
           style: TextStyle(
             color: foreground,
@@ -352,8 +385,10 @@ class _SectionHeading extends StatelessWidget {
           ),
         ),
         if (description != null) ...[
+
           const SizedBox(height: 14),
           Text(
+
             translate(description!),
             style: TextStyle(color: muted, fontSize: 16, height: 1.7),
           ),
@@ -384,6 +419,7 @@ class _PrincipleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final translate = CarePulseScope.of(context).translate;
     return Container(
+
       constraints: const BoxConstraints(minHeight: 220),
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -399,19 +435,25 @@ class _PrincipleCard extends StatelessWidget {
         ],
       ),
       child: Column(
+
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
+
             width: 48,
             height: 48,
             decoration: BoxDecoration(
               color: headerColor,
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(principle.icon, color: foreground),
+            child: Icon(
+              principle.icon,
+              color: foreground,
+            ),
           ),
           const SizedBox(height: 22),
           Text(
+
             translate(principle.title),
             style: TextStyle(
               color: foreground,
@@ -421,6 +463,7 @@ class _PrincipleCard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
+
             translate(principle.text),
             style: TextStyle(color: muted, fontSize: 14, height: 1.65),
           ),
@@ -449,6 +492,7 @@ class _StepRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final translate = CarePulseScope.of(context).translate;
     return Container(
+
       padding: const EdgeInsets.symmetric(vertical: 22),
       decoration: BoxDecoration(
         border: showDivider
@@ -456,11 +500,14 @@ class _StepRow extends StatelessWidget {
             : null,
       ),
       child: Row(
+
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
+
             width: 56,
             child: Text(
+
               step.number,
               style: TextStyle(
                 color: accent,
@@ -471,10 +518,13 @@ class _StepRow extends StatelessWidget {
             ),
           ),
           Expanded(
+
             child: Column(
+
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
+
                   translate(step.title),
                   style: TextStyle(
                     color: foreground,
@@ -484,6 +534,7 @@ class _StepRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
+
                   translate(step.text),
                   style: TextStyle(color: muted, fontSize: 14, height: 1.6),
                 ),

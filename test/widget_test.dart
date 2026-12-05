@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:carepulse/app_state.dart';
@@ -49,6 +50,53 @@ void main() {
     expect(find.text('Better care begins at home.'), findsOneWidget);
     expect(find.text('Trust comes first'), findsOneWidget);
     expect(find.text('From request to reassurance.'), findsOneWidget);
+  });
+
+  testWidgets('navigation hover animation renders without layout errors', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const CarePulseApp());
+    await tester.pump();
+    await tester.tap(find.byTooltip('Open navigation'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: tester.getCenter(find.text('Login')));
+    await mouse.moveTo(tester.getCenter(find.text('Login')));
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(tester.takeException(), isNull);
+
+    await mouse.moveTo(const Offset(500, 500));
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(tester.takeException(), isNull);
+    await mouse.removePointer();
+  });
+
+  testWidgets('notifications page displays and marks demo notifications read', (
+    WidgetTester tester,
+  ) async {
+    CareNotificationStore.resetForTesting();
+    addTearDown(CareNotificationStore.resetForTesting);
+
+    await tester.pumpWidget(const CarePulseApp());
+    await tester.pump();
+
+    expect(find.byTooltip('Notifications'), findsOneWidget);
+    expect(CareNotificationStore.unreadCount, 2);
+    await tester.tap(find.byTooltip('Notifications'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Care request received'), findsOneWidget);
+    expect(find.text('Medication support requested'), findsOneWidget);
+    expect(find.text('Mobility assistance update'), findsOneWidget);
+
+    await tester.tap(find.text('Mark all as read'));
+    await tester.pump();
+
+    expect(CareNotificationStore.unreadCount, 0);
+    expect(find.byTooltip('Notifications'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets(

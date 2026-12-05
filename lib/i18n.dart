@@ -1,3 +1,4 @@
+
 class SupportedLanguage {
   const SupportedLanguage({
     required this.code,
@@ -32,6 +33,22 @@ const _arabicTranslations = <String, String>{
   'Medication administration': 'إدارة الأدوية',
   'Emergency router': 'توجيه الطوارئ',
   'Notifications': 'الإشعارات',
+  'unread': 'غير مقروء',
+  'CARE / UPDATES': 'الرعاية / التحديثات',
+  'Mark all as read': 'تحديد الكل كمقروء',
+  'Updates about care requests and visits.':
+      'تحديثات حول طلبات الرعاية والزيارات.',
+  'Notifications are saved only during this app session.':
+      'تُحفظ الإشعارات خلال جلسة التطبيق الحالية فقط.',
+  'Care request received': 'تم استلام طلب الرعاية',
+  'Your personal care request is pending caregiver match.':
+      'طلب الرعاية الشخصية بانتظار مطابقة مقدم رعاية.',
+  'Medication support requested': 'تم طلب دعم الأدوية',
+  'A medication support visit is pending caregiver match.':
+      'زيارة دعم الأدوية بانتظار مطابقة مقدم رعاية.',
+  'Mobility assistance update': 'تحديث المساعدة على الحركة',
+  'Your mobility assistance request is ready for caregiver review.':
+      'طلب المساعدة على الحركة جاهز لمراجعة مقدم الرعاية.',
   'About': 'حول',
   'Contact': 'اتصل بنا',
   'Test': 'اختبار',

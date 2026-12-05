@@ -11,6 +11,7 @@ import 'pages/dispatch.dart';
 import 'pages/home.dart';
 import 'pages/login.dart';
 import 'pages/my_active_care_visits.dart';
+import 'pages/notifications.dart';
 import 'pages/register.dart';
 import 'pages/request_care.dart';
 import 'pages/settings.dart';
@@ -60,6 +61,7 @@ class _CarePulseAppState extends State<CarePulseApp> {
     if (path == '/request-care') return const RequestCarePage();
     if (path == '/my-active-care-visits') return const MyActiveCareVisitsPage();
     if (path == '/dispatch') return const DispatchPage();
+    if (path == '/notifications') return const NotificationsPage();
 
     const titles = <String, String>{
       '/L': 'Login',
@@ -113,22 +115,27 @@ class _CarePulseAppState extends State<CarePulseApp> {
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
+
       animation: _appState,
+
       builder: (context, _) => CarePulseScope(
         notifier: _appState,
         child: MaterialApp(
+
           title: 'CarePulse',
           debugShowCheckedModeBanner: false,
           locale: Locale(_appState.language),
           supportedLocales: const [Locale('en'), Locale('ar')],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           builder: (context, child) => Directionality(
+
             textDirection: _appState.isRtl
                 ? TextDirection.rtl
                 : TextDirection.ltr,
             child: child ?? const SizedBox.shrink(),
           ),
           theme: ThemeData(
+
             brightness: _appState.darkMode ? Brightness.dark : Brightness.light,
             scaffoldBackgroundColor: _appState.backgroundColor,
             colorScheme: ColorScheme(
@@ -150,20 +157,29 @@ class _CarePulseAppState extends State<CarePulseApp> {
             useMaterial3: true,
           ),
           home: Builder(
+
             builder: (context) {
               final screenHeight = MediaQuery.sizeOf(context).height;
               final headerHeight = math.max(56.0, screenHeight * 0.1);
               return Scaffold(
+
                 body: Column(
+
                   children: [
                     SizedBox(
+
                       height: headerHeight,
-                      child: CarePulseHeader(onNavigate: _navigate),
+                      child: CarePulseHeader(
+                        onNavigate: _navigate,
+                      ),
                     ),
                     Expanded(
+
                       child: Stack(
+
                         children: [
                           Positioned.fill(
+
                             child: Navigator(
                               key: _navigatorKey,
                               initialRoute: '/',
@@ -172,6 +188,7 @@ class _CarePulseAppState extends State<CarePulseApp> {
                             ),
                           ),
                           Positioned(
+
                             top: 0,
                             bottom: 0,
                             left: _appState.isRtl ? null : 0,
@@ -186,8 +203,10 @@ class _CarePulseAppState extends State<CarePulseApp> {
                                 return SizedBox(
                                   width: width,
                                   child: IgnorePointer(
+
                                     ignoring: !_appState.isNavVisible,
                                     child: AnimatedSlide(
+
                                       duration: Duration(
                                         milliseconds: _appState.reduceMotion
                                             ? 0
@@ -198,6 +217,7 @@ class _CarePulseAppState extends State<CarePulseApp> {
                                           ? Offset.zero
                                           : Offset(_appState.isRtl ? 1 : -1, 0),
                                       child: CarePulseNavBar(
+
                                         onNavigate: _navigate,
                                       ),
                                     ),
@@ -255,11 +275,15 @@ class PlaceholderPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = CarePulseScope.of(context);
     return ColoredBox(
+
       color: _baseColor,
       child: Center(
+
         child: Padding(
+
           padding: const EdgeInsets.all(24),
           child: Column(
+
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(

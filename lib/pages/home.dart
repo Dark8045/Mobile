@@ -117,24 +117,31 @@ class _HomePageState extends State<HomePage>
   Widget build(BuildContext context) {
     final state = CarePulseScope.of(context);
     return LayoutBuilder(
+
       builder: (context, constraints) {
         final viewportHeight = math.max(520.0, constraints.maxHeight);
         final screenWidth = constraints.maxWidth;
         return Stack(
+
           fit: StackFit.expand,
           children: [
             const _AnatomyStage(),
             Positioned.fill(
+
               child: IgnorePointer(
+
                 child: _AnatomyIllustration(animation: _sceneController),
               ),
             ),
             SingleChildScrollView(
+
               controller: _scrollController,
               child: Column(
+
                 children: [
                   for (var index = 0; index < _chapters.length; index++)
                     _ChapterSection(
+
                       chapter: _chapters[index],
                       number: index + 1,
                       height: viewportHeight,
@@ -145,11 +152,14 @@ class _HomePageState extends State<HomePage>
               ),
             ),
             Positioned(
+
               top: viewportHeight * 0.12,
               right: 24,
               bottom: viewportHeight * 0.12,
               child: IgnorePointer(
+
                 child: Container(
+
                   width: 2,
                   decoration: BoxDecoration(
                     color: _textColor.withValues(alpha: 0.18),
@@ -157,6 +167,7 @@ class _HomePageState extends State<HomePage>
                   ),
                   alignment: Alignment.topCenter,
                   child: AnimatedContainer(
+
                     duration: const Duration(milliseconds: 300),
                     width: 2,
                     height:
@@ -180,9 +191,11 @@ class _AnatomyStage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack(
+
       fit: StackFit.expand,
       children: [
         const DecoratedBox(
+
           decoration: BoxDecoration(
             gradient: RadialGradient(
               center: Alignment(0, -0.15),
@@ -193,7 +206,9 @@ class _AnatomyStage extends StatelessWidget {
           ),
         ),
         const Positioned.fill(
+
           child: DecoratedBox(
+
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
@@ -206,17 +221,22 @@ class _AnatomyStage extends StatelessWidget {
           ),
         ),
         Positioned(
+
           left: 0,
           right: 0,
           bottom: 0,
           height: 270,
-          child: CustomPaint(painter: _GridPainter()),
+          child: CustomPaint(
+            painter: _GridPainter(),
+          ),
         ),
         Positioned(
+
           left: 22,
           right: 22,
           bottom: 18,
           child: Row(
+
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               _StageCaption(text: 'CarePulse / Anatomy atlas'),
@@ -269,24 +289,30 @@ class _ChapterSection extends StatelessWidget {
     final isMobile = width < 700;
     final isCompact = isMobile || height < 700;
     return SizedBox(
+
       height: height,
       child: Padding(
+
         padding: EdgeInsets.symmetric(
           horizontal: isMobile ? 24 : width * 0.08,
           vertical: isCompact ? 24 : 56,
         ),
         child: Align(
+
           alignment: isMobile
               ? Alignment.bottomLeft
               : chapter.alignRight
               ? Alignment.centerRight
               : Alignment.centerLeft,
           child: ConstrainedBox(
+
             constraints: BoxConstraints(maxWidth: isMobile ? 460 : 550),
             child: Stack(
+
               clipBehavior: Clip.none,
               children: [
                 Positioned(
+
                   top: -50,
                   left: -10,
                   child: Text(
@@ -301,8 +327,10 @@ class _ChapterSection extends StatelessWidget {
                   ),
                 ),
                 Padding(
+
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   child: Column(
+
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -315,7 +343,9 @@ class _ChapterSection extends StatelessWidget {
                           letterSpacing: 2.2,
                         ),
                       ),
-                      SizedBox(height: isCompact ? 12 : 17),
+                      SizedBox(
+                        height: isCompact ? 12 : 17,
+                      ),
                       Text(
                         translate(chapter.title),
                         style: TextStyle(
@@ -329,7 +359,9 @@ class _ChapterSection extends StatelessWidget {
                           ],
                         ),
                       ),
-                      SizedBox(height: isCompact ? 14 : 20),
+                      SizedBox(
+                        height: isCompact ? 14 : 20,
+                      ),
                       Text(
                         translate(chapter.copy),
                         style: TextStyle(
@@ -341,8 +373,11 @@ class _ChapterSection extends StatelessWidget {
                           ],
                         ),
                       ),
-                      SizedBox(height: isCompact ? 20 : 38),
+                      SizedBox(
+                        height: isCompact ? 20 : 38,
+                      ),
                       Row(
+
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
@@ -391,6 +426,7 @@ class _AnatomyIllustration extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
+
       animation: animation,
       builder: (context, _) {
         final loop = animation.value;
@@ -404,14 +440,18 @@ class _AnatomyIllustration extends StatelessWidget {
         final bodySize = math.min(shortestSide * 0.56, 330.0);
 
         return Center(
+
           child: SizedBox(
+
             width: bodySize + radius * 2,
             height: bodySize + radius * 2,
             child: Stack(
+
               alignment: Alignment.center,
               children: [
                 for (var i = 0; i < _systems.length; i++)
                   _buildSystem(
+
                     index: i,
                     system: _systems[i],
                     radius: radius,
@@ -419,6 +459,7 @@ class _AnatomyIllustration extends StatelessWidget {
                     opacity: systemOpacity,
                   ),
                 Transform.rotate(
+
                   angle: math.sin(loop * math.pi * 2) * 0.025,
                   child: Icon(
                     Icons.accessibility_new,
@@ -430,6 +471,7 @@ class _AnatomyIllustration extends StatelessWidget {
                   ),
                 ),
                 Positioned(
+
                   bottom: 16,
                   child: Text(
                     CarePulseScope.of(context).translate('CARE / ANATOMY'),
@@ -460,10 +502,13 @@ class _AnatomyIllustration extends StatelessWidget {
     final dx = math.cos(angle) * radius * progress;
     final dy = math.sin(angle) * radius * progress;
     return Transform.translate(
+
       offset: Offset(dx, dy),
       child: Opacity(
+
         opacity: opacity,
         child: Container(
+
           width: 58,
           height: 58,
           decoration: BoxDecoration(
@@ -477,7 +522,11 @@ class _AnatomyIllustration extends StatelessWidget {
               ),
             ],
           ),
-          child: Icon(system.icon, color: system.color, size: 27),
+          child: Icon(
+            system.icon,
+            color: system.color,
+            size: 27,
+          ),
         ),
       ),
     );

@@ -47,6 +47,7 @@ class _LoginPageState extends State<LoginPage> {
     final muted = foreground.withValues(alpha: 0.7);
 
     return AuthPageLayout(
+
       eyebrow: state.translate('Your care account'),
       title: state.translate('Welcome back'),
       description: state.translate(
@@ -58,11 +59,14 @@ class _LoginPageState extends State<LoginPage> {
         'Sign in to request care, manage visits, or continue supporting patients in your community.',
       ),
       form: Form(
+
         key: _formKey,
         child: Column(
+
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _AuthField(
+
               controller: _emailController,
               label: state.translate('Email address'),
               hint: 'you@example.com',
@@ -81,6 +85,7 @@ class _LoginPageState extends State<LoginPage> {
             ),
             const SizedBox(height: 18),
             _AuthField(
+
               controller: _passwordController,
               label: state.translate('Password'),
               hint: state.translate('Enter your password'),
@@ -88,6 +93,7 @@ class _LoginPageState extends State<LoginPage> {
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _submit(),
               suffix: TextButton(
+
                 onPressed: () => setState(() => _showPassword = !_showPassword),
                 child: Text(state.translate(_showPassword ? 'Hide' : 'Show')),
               ),
@@ -97,8 +103,10 @@ class _LoginPageState extends State<LoginPage> {
             ),
             const SizedBox(height: 8),
             Row(
+
               children: [
                 Checkbox(
+
                   value: _keepSignedIn,
                   onChanged: (value) =>
                       setState(() => _keepSignedIn = value ?? false),
@@ -109,8 +117,10 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 Expanded(
                   child: GestureDetector(
+
                     onTap: () => setState(() => _keepSignedIn = !_keepSignedIn),
                     child: Padding(
+
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Text(
                         state.translate('Keep me signed in'),
@@ -123,6 +133,7 @@ class _LoginPageState extends State<LoginPage> {
             ),
             const SizedBox(height: 12),
             _PrimaryButton(
+
               label: state.translate('Sign in'),
               onPressed: _submit,
               foreground: foreground,
@@ -130,13 +141,16 @@ class _LoginPageState extends State<LoginPage> {
             ),
             const SizedBox(height: 22),
             Wrap(
+
               alignment: WrapAlignment.center,
               children: [
                 Text(
+
                   state.translate('Don’t have an account? '),
                   style: TextStyle(color: muted, fontSize: 14),
                 ),
                 _TextLink(
+
                   label: state.translate('Sign up for free'),
                   onPressed: () =>
                       Navigator.of(context).pushReplacementNamed('/RG'),
@@ -181,9 +195,11 @@ class _AuthField extends StatelessWidget {
         ? const Color(0xFFF5EADB)
         : const Color(0xFF172638);
     return Column(
+
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
+
           label,
           style: TextStyle(
             color: foreground,
@@ -193,6 +209,7 @@ class _AuthField extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         TextFormField(
+
           controller: controller,
           keyboardType: keyboardType,
           textInputAction: textInputAction,
@@ -251,8 +268,10 @@ class _PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
+
       height: 50,
       child: FilledButton(
+
         onPressed: onPressed,
         style: FilledButton.styleFrom(
           backgroundColor: background,
@@ -282,6 +301,7 @@ class _TextLink extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextButton(
+
       onPressed: onPressed,
       style: TextButton.styleFrom(
         foregroundColor: color,
@@ -290,6 +310,7 @@ class _TextLink extends StatelessWidget {
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
       child: Text(
+
         label,
         style: const TextStyle(
           fontWeight: FontWeight.w700,

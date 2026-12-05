@@ -42,22 +42,30 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
     final muted = foreground.withValues(alpha: 0.68);
 
     return Scaffold(
+
       backgroundColor: state.backgroundColor,
       body: SafeArea(
+
         top: false,
         child: ValueListenableBuilder<List<ActiveCareVisit>>(
+
           valueListenable: ActiveCareVisitStore.activeCareVisits,
           builder: (context, activeCareVisits, _) {
             final filtered = _filtered(activeCareVisits, _filter);
             return SingleChildScrollView(
+
               padding: const EdgeInsets.all(24),
               child: Center(
+
                 child: ConstrainedBox(
+
                   constraints: const BoxConstraints(maxWidth: 1120),
                   child: Column(
+
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
+
                         state.translate('PATIENT / CARE HISTORY'),
                         style: TextStyle(
                           color: state.accentColor,
@@ -68,6 +76,7 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
                       ),
                       const SizedBox(height: 10),
                       Text(
+
                         state.translate('My active care visits'),
                         style: TextStyle(
                           color: foreground,
@@ -77,6 +86,7 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
                       ),
                       const SizedBox(height: 8),
                       Text(
+
                         state.translate(
                           'View the care requests created during this app session.',
                         ),
@@ -86,12 +96,14 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
                       _temporaryNotice(state, foreground),
                       const SizedBox(height: 18),
                       Wrap(
+
                         alignment: WrapAlignment.spaceBetween,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         spacing: 16,
                         runSpacing: 12,
                         children: [
                           _FilterTabs(
+
                             selected: _filter,
                             state: state,
                             foreground: foreground,
@@ -108,6 +120,7 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
                                 setState(() => _filter = filter),
                           ),
                           FilledButton.icon(
+
                             onPressed: () =>
                                 Navigator.of(context)
                                     .pushNamed('/request-care'),
@@ -123,6 +136,7 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
                       const SizedBox(height: 18),
                       if (filtered.isEmpty)
                         _EmptyActiveCareVisits(
+
                           filter: _filter,
                           state: state,
                           foreground: foreground,
@@ -133,8 +147,10 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
                       else
                         ...filtered.map(
                           (activeCareVisit) => Padding(
+
                             padding: const EdgeInsets.only(bottom: 12),
                             child: _ActiveCareVisitCard(
+
                               activeCareVisit: activeCareVisit,
                               state: state,
                               foreground: foreground,
@@ -161,6 +177,7 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
 
   Widget _temporaryNotice(CarePulseState state, Color foreground) {
     return Container(
+
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: state.accentColor.withValues(alpha: 0.1),
@@ -168,10 +185,15 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
         borderRadius: BorderRadius.circular(13),
       ),
       child: Row(
+
         children: [
-          Icon(Icons.info_outline, color: state.accentColor),
+          Icon(
+            Icons.info_outline,
+            color: state.accentColor,
+          ),
           const SizedBox(width: 10),
           Expanded(
+
             child: Text(
               'Temporary list: active care visits are kept in memory and clear when the app restarts.',
               style: TextStyle(color: foreground, height: 1.4, fontSize: 13),
@@ -189,14 +211,19 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
     Color muted,
   ) {
     showModalBottomSheet<void>(
+
       context: context,
       isScrollControlled: true,
       backgroundColor: state.cardColor,
       builder: (sheetContext) => SafeArea(
+
         child: Padding(
+
           padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
           child: SingleChildScrollView(
+
             child: Column(
+
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -220,12 +247,14 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
                 ),
                 const SizedBox(height: 12),
                 _StatusBadge(
+
                   status: activeCareVisit.status,
                   state: state,
                   foreground: foreground,
                 ),
                 const SizedBox(height: 20),
                 _DetailLine(
+
                   icon: Icons.schedule,
                   label: 'Date and time',
                   value:
@@ -234,6 +263,7 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
                   muted: muted,
                 ),
                 _DetailLine(
+
                   icon: Icons.location_on_outlined,
                   label: 'Visit location',
                   value:
@@ -242,6 +272,7 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
                   muted: muted,
                 ),
                 _DetailLine(
+
                   icon: Icons.person_outline,
                   label: 'Caregiver',
                   value: state.translate('Waiting for caregiver assignment'),
@@ -249,6 +280,7 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
                   muted: muted,
                 ),
                 _DetailLine(
+
                   icon: Icons.login,
                   label: 'Arrival',
                   value: state.translate(
@@ -259,6 +291,7 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
                 ),
                 if (activeCareVisit.accessInstructions.isNotEmpty)
                   _DetailLine(
+
                     icon: Icons.door_front_door_outlined,
                     label: 'Access instructions',
                     value: activeCareVisit.accessInstructions,
@@ -267,6 +300,7 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
                   ),
                 if (activeCareVisit.medicalNotes.isNotEmpty)
                   _DetailLine(
+
                     icon: Icons.health_and_safety_outlined,
                     label: 'Care notes',
                     value:
@@ -278,6 +312,7 @@ class _MyActiveCareVisitsPageState extends State<MyActiveCareVisitsPage> {
                     activeCareVisit.requestedStart.isAfter(DateTime.now())) ...[
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
+
                     onPressed: () {
                       ActiveCareVisitStore.cancel(activeCareVisit.id);
                       Navigator.of(sheetContext).pop();
@@ -324,10 +359,12 @@ class _FilterTabs extends StatelessWidget {
       _ActiveCareVisitFilter.canceled: 'Canceled',
     };
     return Wrap(
+
       spacing: 18,
       children: _ActiveCareVisitFilter.values.map((filter) {
         final active = selected == filter;
         return TextButton(
+
           onPressed: () => onSelected(filter),
           style: TextButton.styleFrom(
             foregroundColor: active ? state.accentColor : muted,
@@ -370,20 +407,25 @@ class _ActiveCareVisitCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final date = activeCareVisit.requestedStart;
     return Material(
+
       color: state.cardColor,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
+
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
         child: Container(
+
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             border: Border.all(color: state.accentColor.withValues(alpha: 0.2)),
             borderRadius: BorderRadius.circular(16),
           ),
           child: Row(
+
             children: [
               Container(
+
                 width: 54,
                 padding: const EdgeInsets.symmetric(vertical: 9),
                 decoration: BoxDecoration(
@@ -391,6 +433,7 @@ class _ActiveCareVisitCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
+
                   children: [
                     Text(
                       date.day.toString().padLeft(2, '0'),
@@ -413,7 +456,9 @@ class _ActiveCareVisitCard extends StatelessWidget {
               ),
               const SizedBox(width: 14),
               Expanded(
+
                 child: Column(
+
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
@@ -438,6 +483,7 @@ class _ActiveCareVisitCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               _StatusBadge(
+
                 status: activeCareVisit.status,
                 state: state,
                 foreground: foreground,
@@ -468,12 +514,14 @@ class _StatusBadge extends StatelessWidget {
     final canceled = status == 'Cancelled';
     final color = canceled ? Colors.red.shade300 : state.accentColor;
     return Container(
+
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.13),
         borderRadius: BorderRadius.circular(30),
       ),
       child: Text(
+
         state.translate(status),
         style: TextStyle(
           color: canceled ? color : foreground,
@@ -503,14 +551,22 @@ class _DetailLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
+
       padding: const EdgeInsets.only(bottom: 16),
       child: Row(
+
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: muted),
+          Icon(
+            icon,
+            size: 20,
+            color: muted,
+          ),
           const SizedBox(width: 12),
           Expanded(
+
             child: Column(
+
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
@@ -554,6 +610,7 @@ class _EmptyActiveCareVisits extends StatelessWidget {
       _ActiveCareVisitFilter.canceled => 'No canceled active care visits',
     };
     return Container(
+
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
       decoration: BoxDecoration(
@@ -562,8 +619,13 @@ class _EmptyActiveCareVisits extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
+
         children: [
-          Icon(Icons.event_available, color: state.accentColor, size: 38),
+          Icon(
+            Icons.event_available,
+            color: state.accentColor,
+            size: 38,
+          ),
           const SizedBox(height: 14),
           Text(
             state.translate(message),
@@ -583,6 +645,7 @@ class _EmptyActiveCareVisits extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           TextButton(
+
             onPressed: onRequestCare,
             child: Text(
               state.translate('Request care'),

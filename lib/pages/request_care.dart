@@ -162,27 +162,44 @@ class _RequestCarePageState extends State<RequestCarePage> {
     final muted = foreground.withValues(alpha: 0.68);
 
     return Directionality(
+
       textDirection: state.isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
+
         backgroundColor: state.backgroundColor,
         body: SafeArea(
+
           top: false,
           child: LayoutBuilder(
+
             builder: (context, constraints) {
               final wide = constraints.maxWidth >= 900;
               return SingleChildScrollView(
+
                 padding: EdgeInsets.all(wide ? 32 : 20),
                 child: Center(
+
                   child: ConstrainedBox(
+
                     constraints: const BoxConstraints(maxWidth: 1180),
                     child: _submitted
-                        ? _confirmation(state, foreground, muted)
+                        ? _confirmation(
+                            state,
+                            foreground,
+                            muted,
+                          )
                         : Column(
+
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              _pageHeading(state, foreground, muted),
+                              _pageHeading(
+                                state,
+                                foreground,
+                                muted,
+                              ),
                               const SizedBox(height: 22),
                               Container(
+
                                 padding: const EdgeInsets.all(14),
                                 decoration: BoxDecoration(
                                   color: state.accentColor.withValues(
@@ -196,13 +213,16 @@ class _RequestCarePageState extends State<RequestCarePage> {
                                   borderRadius: BorderRadius.circular(14),
                                 ),
                                 child: Row(
+
                                   children: [
                                     Icon(
+
                                       Icons.info_outline,
                                       color: state.accentColor,
                                     ),
                                     const SizedBox(width: 10),
                                     Expanded(
+
                                       child: Text(
                                         'Demo mode: requests are saved only in a temporary in-memory list.',
                                         style: TextStyle(
@@ -218,11 +238,13 @@ class _RequestCarePageState extends State<RequestCarePage> {
                               const SizedBox(height: 22),
                               if (wide)
                                 Row(
+
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(
                                       flex: 7,
                                       child: _activeCareVisitForm(
+
                                         state,
                                         foreground,
                                         muted,
@@ -231,12 +253,20 @@ class _RequestCarePageState extends State<RequestCarePage> {
                                     const SizedBox(width: 20),
                                     Expanded(
                                       flex: 4,
-                                      child: _summary(state, foreground, muted),
+                                      child: _summary(
+                                        state,
+                                        foreground,
+                                        muted,
+                                      ),
                                     ),
                                   ],
                                 )
                               else ...[
-                                _activeCareVisitForm(state, foreground, muted),
+                                _activeCareVisitForm(
+                                  state,
+                                  foreground,
+                                  muted,
+                                ),
                                 const SizedBox(height: 18),
                                 _summary(state, foreground, muted),
                               ],
@@ -254,9 +284,11 @@ class _RequestCarePageState extends State<RequestCarePage> {
 
   Widget _pageHeading(CarePulseState state, Color foreground, Color muted) {
     return Column(
+
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
+
           state.translate('PATIENT / NEW ACTIVE CARE VISIT'),
           style: TextStyle(
             color: state.accentColor,
@@ -267,6 +299,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         ),
         const SizedBox(height: 10),
         Text(
+
           state.translate('Request care'),
           style: TextStyle(
             color: foreground,
@@ -277,6 +310,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         ),
         const SizedBox(height: 8),
         Text(
+
           state.translate(
             'Share what support you need and when. Your request will be added to your temporary active care visit list.',
           ),
@@ -292,13 +326,17 @@ class _RequestCarePageState extends State<RequestCarePage> {
     Color muted,
   ) {
     return _Panel(
+
       state: state,
       child: Form(
+
         key: _formKey,
         child: Column(
+
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _StepProgress(
+
               current: _step,
               state: state,
               foreground: foreground,
@@ -310,9 +348,11 @@ class _RequestCarePageState extends State<RequestCarePage> {
             if (_step == 2) _locationStep(state, foreground, muted),
             const SizedBox(height: 22),
             Row(
+
               children: [
                 if (_step > 0)
                   OutlinedButton.icon(
+
                     onPressed: () => setState(() => _step--),
                     icon: const Icon(Icons.arrow_back),
                     label: Text(state.translate('Back')),
@@ -329,6 +369,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
                   ),
                 const Spacer(),
                 FilledButton.icon(
+
                   onPressed: _canContinue ? _advance : null,
                   icon: Icon(
                     _step == 2 ? Icons.check : Icons.arrow_forward,
@@ -359,11 +400,13 @@ class _RequestCarePageState extends State<RequestCarePage> {
 
   Widget _serviceStep(CarePulseState state, Color foreground, Color muted) {
     return Column(
+
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _sectionTitle(state, foreground, 'What kind of care do you need?'),
         const SizedBox(height: 8),
         Text(
+
           state.translate('Choose one service for this visit.'),
           style: TextStyle(color: muted, height: 1.45),
         ),
@@ -371,16 +414,20 @@ class _RequestCarePageState extends State<RequestCarePage> {
         ..._services.map((service) {
           final selected = _service == service;
           return Padding(
+
             padding: const EdgeInsets.only(bottom: 10),
             child: Material(
+
               color: selected
                   ? state.accentColor.withValues(alpha: 0.13)
                   : state.backgroundColor.withValues(alpha: 0.35),
               borderRadius: BorderRadius.circular(13),
               child: InkWell(
+
                 onTap: () => setState(() => _service = service),
                 borderRadius: BorderRadius.circular(13),
                 child: Container(
+
                   padding: const EdgeInsets.symmetric(
                     horizontal: 14,
                     vertical: 13,
@@ -394,8 +441,10 @@ class _RequestCarePageState extends State<RequestCarePage> {
                     ),
                   ),
                   child: Row(
+
                     children: [
                       Icon(
+
                         selected
                             ? Icons.radio_button_checked
                             : Icons.radio_button_off,
@@ -404,6 +453,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
                       ),
                       const SizedBox(width: 12),
                       Expanded(
+
                         child: Text(
                           state.translate(service),
                           style: TextStyle(
@@ -433,11 +483,13 @@ class _RequestCarePageState extends State<RequestCarePage> {
 
   Widget _scheduleStep(CarePulseState state, Color foreground, Color muted) {
     return Column(
+
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _sectionTitle(state, foreground, 'Choose a time'),
         const SizedBox(height: 18),
         _PickerTile(
+
           label: state.translate('Requested date'),
           value: _requestedStart == null
               ? state.translate('Choose a date')
@@ -450,6 +502,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         ),
         const SizedBox(height: 14),
         _PickerTile(
+
           label: state.translate('Start time'),
           value: _requestedStart == null
               ? state.translate('Choose a time')
@@ -464,6 +517,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         _label(state, foreground, 'Visit length'),
         const SizedBox(height: 8),
         DropdownButtonFormField<double>(
+
           initialValue: _duration,
           dropdownColor: state.cardColor,
           style: TextStyle(color: foreground),
@@ -471,6 +525,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
           items: _durations
               .map(
                 (hours) => DropdownMenuItem(
+
                   value: hours,
                   child: Text(
                     '${hours == hours.roundToDouble() ? hours.toInt() : hours} ${state.translate(hours == 1 ? 'hour' : 'hours')}',
@@ -484,6 +539,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         ),
         const SizedBox(height: 14),
         _Hint(
+
           icon: Icons.info_outline,
           text: state.translate(
             'Caregivers can review the requested time and visit length before accepting.',
@@ -505,6 +561,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
 
   Widget _locationStep(CarePulseState state, Color foreground, Color muted) {
     return Column(
+
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _sectionTitle(state, foreground, 'Where and what should we know?'),
@@ -512,20 +569,24 @@ class _RequestCarePageState extends State<RequestCarePage> {
         _label(state, foreground, 'Address label'),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
+
           initialValue: _addressLabel,
           dropdownColor: state.cardColor,
           style: TextStyle(color: foreground),
           decoration: _decoration(state, foreground),
           items: [
             DropdownMenuItem(
+
               value: 'Home',
               child: Text(state.translate('Home')),
             ),
             DropdownMenuItem(
+
               value: 'Work',
               child: Text(state.translate('Work')),
             ),
             DropdownMenuItem(
+
               value: 'Other',
               child: Text(state.translate('Other')),
             ),
@@ -536,6 +597,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         ),
         const SizedBox(height: 16),
         _textField(
+
           state: state,
           foreground: foreground,
           label: state.translate('City'),
@@ -547,6 +609,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         ),
         const SizedBox(height: 16),
         _textField(
+
           state: state,
           foreground: foreground,
           label: state.translate('Street address'),
@@ -558,6 +621,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         ),
         const SizedBox(height: 16),
         _textField(
+
           state: state,
           foreground: foreground,
           label: state.translate('Entry or access instructions (optional)'),
@@ -570,6 +634,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         _label(state, foreground, 'Affected area (optional)'),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
+
           initialValue: _bodyRegion,
           dropdownColor: state.cardColor,
           style: TextStyle(color: foreground),
@@ -580,6 +645,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
           items: _bodyRegions
               .map(
                 (region) => DropdownMenuItem(
+
                   value: region,
                   child: Text(state.translate(region)),
                 ),
@@ -593,6 +659,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         ),
         const SizedBox(height: 16),
         _textField(
+
           state: state,
           foreground: foreground,
           label: state.translate('Medical notes or symptoms'),
@@ -616,6 +683,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
           _label(state, foreground, 'Severity'),
           const SizedBox(height: 8),
           DropdownButtonFormField<int>(
+
             initialValue: _severity,
             dropdownColor: state.cardColor,
             style: TextStyle(color: foreground),
@@ -623,6 +691,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
             items: List.generate(
               5,
               (index) => DropdownMenuItem(
+
                 value: index + 1,
                 child: Text('${index + 1} / 5'),
               ),
@@ -634,6 +703,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
         ],
         const SizedBox(height: 14),
         _Hint(
+
           icon: Icons.visibility_outlined,
           text: state.translate(
             'Notes are kept only in the temporary in-memory active care visit list.',
@@ -653,11 +723,14 @@ class _RequestCarePageState extends State<RequestCarePage> {
         ? _duration.toInt().toString()
         : _duration.toString();
     return _Panel(
+
       state: state,
       child: Column(
+
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
+
             state.translate('ACTIVE CARE VISIT SUMMARY'),
             style: TextStyle(
               color: state.accentColor,
@@ -668,6 +741,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
           ),
           const SizedBox(height: 8),
           Text(
+
             state.translate('Visit overview'),
             style: TextStyle(
               color: foreground,
@@ -677,6 +751,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
           ),
           const SizedBox(height: 20),
           _SummaryRow(
+
             label: 'Service',
             value: _service ?? 'Not selected',
             foreground: foreground,
@@ -684,6 +759,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
             translate: state.translate,
           ),
           _SummaryRow(
+
             label: 'When',
             value: _requestedStart == null ? date : date,
             foreground: foreground,
@@ -691,6 +767,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
             translate: state.translate,
           ),
           _SummaryRow(
+
             label: 'Duration',
             value: '$hours ${_duration == 1 ? 'hour' : 'hours'}',
             foreground: foreground,
@@ -698,6 +775,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
             translate: state.translate,
           ),
           _SummaryRow(
+
             label: 'Location',
             value: _cityController.text.trim().isEmpty
                 ? 'Add your city'
@@ -708,6 +786,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
           ),
           const SizedBox(height: 14),
           Container(
+
             padding: const EdgeInsets.all(15),
             decoration: BoxDecoration(
               color: state.backgroundColor.withValues(alpha: 0.42),
@@ -717,6 +796,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
               ),
             ),
             child: Column(
+
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
@@ -741,6 +821,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
           ),
           const SizedBox(height: 14),
           _Hint(
+
             icon: Icons.event_available,
             text: state.translate(
               'This preview does not create an active care visit or store your details.',
@@ -755,19 +836,24 @@ class _RequestCarePageState extends State<RequestCarePage> {
 
   Widget _confirmation(CarePulseState state, Color foreground, Color muted) {
     return Padding(
+
       padding: const EdgeInsets.symmetric(vertical: 40),
       child: _Panel(
+
         state: state,
         child: Column(
+
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CircleAvatar(
+
               backgroundColor: state.accentColor,
               foregroundColor: foreground,
               child: const Icon(Icons.check),
             ),
             const SizedBox(height: 20),
             Text(
+
               state.translate('REQUEST SAVED LOCALLY'),
               style: TextStyle(
                 color: state.accentColor,
@@ -778,6 +864,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
             ),
             const SizedBox(height: 10),
             Text(
+
               state.translate('Your care request was added.'),
               style: TextStyle(
                 color: foreground,
@@ -787,6 +874,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
             ),
             const SizedBox(height: 12),
             Text(
+
               state.translate(
                 'This request is stored temporarily in this app session only. It is not sent to a server or saved after the app closes.',
               ),
@@ -794,10 +882,13 @@ class _RequestCarePageState extends State<RequestCarePage> {
             ),
             const SizedBox(height: 24),
             FilledButton.icon(
+
               onPressed: () =>
                   Navigator.of(context)
                       .pushReplacementNamed('/my-active-care-visits'),
-              icon: const Icon(Icons.event_available),
+              icon: const Icon(
+                Icons.event_available,
+              ),
               label: Text(state.translate('View active care visits')),
               style: FilledButton.styleFrom(
                 backgroundColor: state.accentColor,
@@ -810,6 +901,7 @@ class _RequestCarePageState extends State<RequestCarePage> {
             ),
             const SizedBox(height: 12),
             Text(
+
               'Active care visit #${_submittedActiveCareVisitId ?? ''}',
               style: TextStyle(color: muted, fontSize: 13),
             ),
@@ -852,11 +944,13 @@ class _RequestCarePageState extends State<RequestCarePage> {
     ValueChanged<String>? onChanged,
   }) {
     return Column(
+
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _label(state, foreground, label),
         const SizedBox(height: 8),
         TextFormField(
+
           controller: controller,
           maxLines: maxLines,
           validator: (value) {
@@ -904,6 +998,7 @@ class _Panel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         color: state.cardColor,
@@ -940,16 +1035,20 @@ class _StepProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+
       children: List.generate(labels.length, (index) {
         final active = current == index;
         final complete = current > index;
         final color = active || complete ? state.accentColor : muted;
         return Expanded(
+
           child: Padding(
+
             padding: EdgeInsetsDirectional.only(
               end: index == labels.length - 1 ? 0 : 8,
             ),
             child: Container(
+
               padding: const EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(
                 border: Border(
@@ -960,8 +1059,10 @@ class _StepProgress extends StatelessWidget {
                 ),
               ),
               child: Row(
+
                 children: [
                   Container(
+
                     width: 28,
                     height: 28,
                     alignment: Alignment.center,
@@ -971,7 +1072,11 @@ class _StepProgress extends StatelessWidget {
                       border: Border.all(color: color),
                     ),
                     child: complete
-                        ? Icon(Icons.check, color: foreground, size: 16)
+                        ? Icon(
+                            Icons.check,
+                            color: foreground,
+                            size: 16,
+                          )
                         : Text(
                             '0${index + 1}',
                             style: TextStyle(
@@ -1024,12 +1129,15 @@ class _PickerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
+
       color: state.backgroundColor.withValues(alpha: 0.35),
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
+
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
         child: Container(
+
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
@@ -1038,11 +1146,17 @@ class _PickerTile extends StatelessWidget {
             ),
           ),
           child: Row(
+
             children: [
-              Icon(icon, color: state.accentColor),
+              Icon(
+                icon,
+                color: state.accentColor,
+              ),
               const SizedBox(width: 12),
               Expanded(
+
                 child: Column(
+
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
@@ -1063,7 +1177,11 @@ class _PickerTile extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.edit_calendar, color: state.accentColor, size: 20),
+              Icon(
+                Icons.edit_calendar,
+                color: state.accentColor,
+                size: 20,
+              ),
             ],
           ),
         ),
@@ -1089,11 +1207,13 @@ class _Hint extends StatelessWidget {
   Widget build(BuildContext context) {
     final translate = CarePulseScope.of(context).translate;
     return Row(
+
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Icon(icon, color: accent, size: 18),
         const SizedBox(width: 9),
         Expanded(
+
           child: Text(
             translate(text),
             style: TextStyle(color: foreground, height: 1.45, fontSize: 12),
@@ -1122,11 +1242,14 @@ class _SummaryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
+
       padding: const EdgeInsets.only(bottom: 15),
       child: Row(
+
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
+
             flex: 2,
             child: Text(
               translate(label),

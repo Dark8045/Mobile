@@ -31,13 +31,17 @@ class AuthPageLayout extends StatelessWidget {
     final muted = foreground.withValues(alpha: 0.68);
 
     return Scaffold(
+
       backgroundColor: state.backgroundColor,
       body: SafeArea(
+
         top: false,
         child: LayoutBuilder(
+
           builder: (context, constraints) {
             final wide = constraints.maxWidth >= 900;
             final content = Column(
+
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -46,6 +50,7 @@ class AuthPageLayout extends StatelessWidget {
                   const SizedBox(height: 28),
                 ],
                 Text(
+
                   state.translate(eyebrow).toUpperCase(),
                   style: TextStyle(
                     color: state.accentColor,
@@ -56,6 +61,7 @@ class AuthPageLayout extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 Text(
+
                   state.translate(title),
                   style: TextStyle(
                     color: foreground,
@@ -67,6 +73,7 @@ class AuthPageLayout extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
+
                   state.translate(description),
                   style: TextStyle(color: muted, height: 1.55),
                 ),
@@ -75,11 +82,15 @@ class AuthPageLayout extends StatelessWidget {
               ],
             );
             return SingleChildScrollView(
+
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
               child: Center(
+
                 child: ConstrainedBox(
+
                   constraints: const BoxConstraints(maxWidth: 1152),
                   child: Container(
+
                     decoration: BoxDecoration(
                       color: state.cardColor,
                       borderRadius: BorderRadius.circular(30),
@@ -97,9 +108,11 @@ class AuthPageLayout extends StatelessWidget {
                     clipBehavior: Clip.antiAlias,
                     child: wide
                         ? Row(
+
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Expanded(
+
                                 flex: 43,
                                 child: _BrandPanel(
                                   foreground: foreground,
@@ -113,6 +126,7 @@ class AuthPageLayout extends StatelessWidget {
                                 ),
                               ),
                               Expanded(
+
                                 flex: 57,
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(
@@ -120,6 +134,7 @@ class AuthPageLayout extends StatelessWidget {
                                     vertical: 40,
                                   ),
                                   child: Align(
+
                                     alignment: Alignment.topCenter,
                                     child: ConstrainedBox(
                                       constraints: const BoxConstraints(
@@ -133,6 +148,7 @@ class AuthPageLayout extends StatelessWidget {
                             ],
                           )
                         : Padding(
+
                             padding: const EdgeInsets.symmetric(
                               horizontal: 24,
                               vertical: 32,
@@ -175,12 +191,15 @@ class _BrandPanel extends StatelessWidget {
     return SizedBox(
       height: 560,
       child: Stack(
+
         clipBehavior: Clip.hardEdge,
         children: [
           Positioned(
+
             right: -112,
             top: -112,
             child: Container(
+
               width: 310,
               height: 310,
               decoration: BoxDecoration(
@@ -193,9 +212,11 @@ class _BrandPanel extends StatelessWidget {
             ),
           ),
           Positioned(
+
             left: -90,
             bottom: -96,
             child: Container(
+
               width: 260,
               height: 260,
               decoration: BoxDecoration(
@@ -205,13 +226,16 @@ class _BrandPanel extends StatelessWidget {
             ),
           ),
           Padding(
+
             padding: const EdgeInsets.all(48),
             child: Column(
+
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _BrandMark(foreground: foreground, accent: accent),
                 const Spacer(),
                 Text(
+
                   eyebrow.toUpperCase(),
                   style: TextStyle(
                     color: foreground.withValues(alpha: 0.88),
@@ -220,8 +244,11 @@ class _BrandPanel extends StatelessWidget {
                     letterSpacing: 2.2,
                   ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(
+                  height: 18,
+                ),
                 Text(
+
                   title,
                   style: TextStyle(
                     color: foreground,
@@ -233,6 +260,7 @@ class _BrandPanel extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(
+
                   description,
                   style: TextStyle(color: muted, height: 1.6, fontSize: 14),
                 ),
@@ -254,9 +282,11 @@ class _BrandMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
+
           width: 44,
           height: 44,
           alignment: Alignment.center,
@@ -265,6 +295,7 @@ class _BrandMark extends StatelessWidget {
             borderRadius: BorderRadius.circular(13),
           ),
           child: Text(
+
             'S',
             style: TextStyle(
               color: foreground,
@@ -273,7 +304,9 @@ class _BrandMark extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(
+          width: 12,
+        ),
         Text(
           'Senior',
           style: TextStyle(

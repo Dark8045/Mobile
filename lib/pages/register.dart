@@ -53,6 +53,7 @@ class _RegisterPageState extends State<RegisterPage> {
     final muted = foreground.withValues(alpha: 0.7);
 
     return AuthPageLayout(
+
       eyebrow: state.translate('Get started with care'),
       title: state.translate('Create your account'),
       description: state.translate(
@@ -64,14 +65,18 @@ class _RegisterPageState extends State<RegisterPage> {
         'Create an account to request dependable home care or offer your skills to patients who need support.',
       ),
       form: Form(
+
         key: _formKey,
         child: Column(
+
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             LayoutBuilder(
+
               builder: (context, constraints) {
                 if (constraints.maxWidth < 380) {
                   return Column(
+
                     children: [
                       _field(
                         controller: _firstNameController,
@@ -94,8 +99,10 @@ class _RegisterPageState extends State<RegisterPage> {
                   );
                 }
                 return Row(
+
                   children: [
                     Expanded(
+
                       child: _field(
                         controller: _firstNameController,
                         label: state.translate('First name'),
@@ -107,6 +114,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     ),
                     const SizedBox(width: 16),
                     Expanded(
+
                       child: _field(
                         controller: _lastNameController,
                         label: state.translate('Last name'),
@@ -122,6 +130,7 @@ class _RegisterPageState extends State<RegisterPage> {
             ),
             const SizedBox(height: 16),
             _field(
+
               controller: _emailController,
               label: state.translate('Email address'),
               hint: 'you@example.com',
@@ -139,6 +148,7 @@ class _RegisterPageState extends State<RegisterPage> {
             ),
             const SizedBox(height: 16),
             LayoutBuilder(
+
               builder: (context, constraints) {
                 final phone = _field(
                   controller: _phoneController,
@@ -157,21 +167,28 @@ class _RegisterPageState extends State<RegisterPage> {
                 );
                 if (constraints.maxWidth < 380) {
                   return Column(
+
                     children: [phone, const SizedBox(height: 16), role],
                   );
                 }
                 return Row(
+
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(child: phone),
+                    Expanded(
+                      child: phone,
+                    ),
                     const SizedBox(width: 16),
-                    Expanded(child: role),
+                    Expanded(
+                      child: role,
+                    ),
                   ],
                 );
               },
             ),
             const SizedBox(height: 16),
             _field(
+
               controller: _passwordController,
               label: state.translate('Password'),
               hint: state.translate('Create a password'),
@@ -179,6 +196,7 @@ class _RegisterPageState extends State<RegisterPage> {
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _submit(),
               suffix: TextButton(
+
                 onPressed: () => setState(() => _showPassword = !_showPassword),
                 child: Text(state.translate(_showPassword ? 'Hide' : 'Show')),
               ),
@@ -191,8 +209,10 @@ class _RegisterPageState extends State<RegisterPage> {
             ),
             const SizedBox(height: 24),
             SizedBox(
+
               height: 50,
               child: FilledButton(
+
                 onPressed: _submit,
                 style: FilledButton.styleFrom(
                   backgroundColor: state.accentColor,
@@ -210,13 +230,16 @@ class _RegisterPageState extends State<RegisterPage> {
             ),
             const SizedBox(height: 22),
             Wrap(
+
               alignment: WrapAlignment.center,
               children: [
                 Text(
+
                   state.translate('Already have an account? '),
                   style: TextStyle(color: muted, fontSize: 14),
                 ),
                 TextButton(
+
                   onPressed: () =>
                       Navigator.of(context).pushReplacementNamed('/L'),
                   style: TextButton.styleFrom(
@@ -261,9 +284,11 @@ class _RegisterPageState extends State<RegisterPage> {
         ? const Color(0xFFF5EADB)
         : const Color(0xFF172638);
     return Column(
+
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
+
           label,
           style: TextStyle(
             color: foreground,
@@ -273,6 +298,7 @@ class _RegisterPageState extends State<RegisterPage> {
         ),
         const SizedBox(height: 8),
         TextFormField(
+
           controller: controller,
           keyboardType: keyboardType,
           textInputAction: textInputAction,
@@ -330,9 +356,11 @@ class _RoleField extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = CarePulseScope.of(context);
     return Column(
+
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
+
           state.translate('I am joining as'),
           style: TextStyle(
             color: foreground,
@@ -342,6 +370,7 @@ class _RoleField extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
+
           initialValue: value,
           dropdownColor: state.cardColor,
           style: TextStyle(color: foreground, fontSize: 14),
@@ -363,10 +392,12 @@ class _RoleField extends StatelessWidget {
           ),
           items: [
             DropdownMenuItem(
+
               value: 'Patient',
               child: Text(state.translate('Patient')),
             ),
             DropdownMenuItem(
+
               value: 'Caregiver',
               child: Text(state.translate('Caregiver')),
             ),

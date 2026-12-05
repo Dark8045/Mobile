@@ -38,18 +38,25 @@ class SettingsPage extends StatelessWidget {
     final spacing = state.compactLayout ? 12.0 : 20.0;
 
     return Directionality(
+
       textDirection: state.isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
+
         backgroundColor: state.backgroundColor,
         body: SafeArea(
+
           top: false,
           child: Center(
+
             child: ConstrainedBox(
+
               constraints: const BoxConstraints(maxWidth: 960),
               child: ListView(
+
                 padding: EdgeInsets.all(state.compactLayout ? 16 : 28),
                 children: [
                   Container(
+
                     padding: EdgeInsets.all(state.compactLayout ? 18 : 28),
                     decoration: BoxDecoration(
                       color: state.cardColor,
@@ -66,15 +73,20 @@ class SettingsPage extends StatelessWidget {
                       ],
                     ),
                     child: Column(
+
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
+
                           children: [
                             Expanded(
+
                               child: Column(
+
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
+
                                     state.translate('CAREPULSE WORKSPACE'),
                                     style: TextStyle(
                                       color: state.accentColor,
@@ -85,6 +97,7 @@ class SettingsPage extends StatelessWidget {
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
+
                                     state.translate('Settings'),
                                     style: TextStyle(
                                       color: foreground,
@@ -94,6 +107,7 @@ class SettingsPage extends StatelessWidget {
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
+
                                     state.translate(
                                       'Shape your workspace, appearance, and preferences.',
                                     ),
@@ -103,6 +117,7 @@ class SettingsPage extends StatelessWidget {
                               ),
                             ),
                             Icon(
+
                               Icons.tune,
                               color: state.accentColor,
                               size: 38,
@@ -111,14 +126,17 @@ class SettingsPage extends StatelessWidget {
                         ),
                         SizedBox(height: spacing),
                         _Section(
+
                           title: 'Appearance',
                           description: 'These preferences apply in this app session only.',
                           foreground: foreground,
                           muted: muted,
                           accent: state.accentColor,
                           child: Column(
+
                             children: [
                               _BooleanPreference(
+
                                 label: 'Dark mode',
                                 description: 'Use a darker workspace palette.',
                                 icon: state.darkMode
@@ -142,6 +160,7 @@ class SettingsPage extends StatelessWidget {
                                 },
                               ),
                               _ColorPreference(
+
                                 label: 'Background color',
                                 description: 'Set the foundation color for the workspace.',
                                 value: state.backgroundColor,
@@ -155,6 +174,7 @@ class SettingsPage extends StatelessWidget {
                                 ),
                               ),
                               _ColorPreference(
+
                                 label: 'Header and navigation color',
                                 description: 'Set the color of the header and navigation panel.',
                                 value: state.headerColor,
@@ -167,6 +187,7 @@ class SettingsPage extends StatelessWidget {
                                     state.updatePreferences(headerColor: color),
                               ),
                               _ColorPreference(
+
                                 label: 'Card color',
                                 description: 'Set the color of cards and content panels.',
                                 value: state.cardColor,
@@ -179,6 +200,7 @@ class SettingsPage extends StatelessWidget {
                                     state.updatePreferences(cardColor: color),
                               ),
                               _ColorPreference(
+
                                 label: 'Accent color',
                                 description: 'Highlight titles, actions, and active states.',
                                 value: state.accentColor,
@@ -194,12 +216,14 @@ class SettingsPage extends StatelessWidget {
                           ),
                         ),
                         _Section(
+
                           title: 'Language',
                           description: 'Choose the reading direction used in the workspace.',
                           foreground: foreground,
                           muted: muted,
                           accent: state.accentColor,
                           child: DropdownButtonFormField<String>(
+
                             initialValue: state.language,
                             dropdownColor: state.cardColor,
                             style: TextStyle(color: foreground),
@@ -210,6 +234,7 @@ class SettingsPage extends StatelessWidget {
                             items: [
                               for (final language in supportedLanguages)
                                 DropdownMenuItem(
+
                                   value: language.code,
                                   child: Text(language.label),
                                 ),
@@ -222,6 +247,7 @@ class SettingsPage extends StatelessWidget {
                           ),
                         ),
                         _Section(
+
                           title: 'Experience',
                           description:
                               'Keep the interface comfortable and predictable.',
@@ -229,8 +255,10 @@ class SettingsPage extends StatelessWidget {
                           muted: muted,
                           accent: state.accentColor,
                           child: Column(
+
                             children: [
                               _BooleanPreference(
+
                                 label: 'Reduce motion',
                                 description: 'Limit animated transitions across the workspace.',
                                 icon: Icons.motion_photos_off,
@@ -243,6 +271,7 @@ class SettingsPage extends StatelessWidget {
                                 ),
                               ),
                               _BooleanPreference(
+
                                 label: 'Compact layout',
                                 description:
                                     'Fit more information into each view.',
@@ -256,6 +285,7 @@ class SettingsPage extends StatelessWidget {
                                 ),
                               ),
                               _BooleanPreference(
+
                                 label: 'Confirm important actions',
                                 description: 'Ask before potentially disruptive actions.',
                                 icon: Icons.notifications_none,
@@ -271,14 +301,17 @@ class SettingsPage extends StatelessWidget {
                           ),
                         ),
                         Padding(
+
                           padding: const EdgeInsets.only(top: 8),
                           child: Wrap(
+
                             alignment: WrapAlignment.spaceBetween,
                             crossAxisAlignment: WrapCrossAlignment.center,
                             spacing: 16,
                             runSpacing: 12,
                             children: [
                               SizedBox(
+
                                 width: 460,
                                 child: Text(
                                   'Restore the original dark palette and preferences.',
@@ -286,6 +319,7 @@ class SettingsPage extends StatelessWidget {
                                 ),
                               ),
                               FilledButton(
+
                                 onPressed: state.resetPreferences,
                                 style: FilledButton.styleFrom(
                                   backgroundColor: state.accentColor,
@@ -338,6 +372,7 @@ class _Section extends StatelessWidget {
   Widget build(BuildContext context) {
     final translate = CarePulseScope.of(context).translate;
     return Container(
+
       width: double.infinity,
       margin: const EdgeInsets.only(top: 22),
       padding: const EdgeInsets.only(top: 20),
@@ -345,9 +380,11 @@ class _Section extends StatelessWidget {
         border: Border(top: BorderSide(color: accent.withValues(alpha: 0.25))),
       ),
       child: Column(
+
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
+
             translate(title),
             style: TextStyle(
               color: foreground,
@@ -357,6 +394,7 @@ class _Section extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
+
             translate(description),
             style: TextStyle(color: muted, height: 1.4),
           ),
@@ -393,14 +431,20 @@ class _BooleanPreference extends StatelessWidget {
   Widget build(BuildContext context) {
     final translate = CarePulseScope.of(context).translate;
     return ListTile(
+
       contentPadding: const EdgeInsets.symmetric(horizontal: 8),
       leading: Icon(icon, color: accent),
       title: Text(
+
         translate(label),
         style: TextStyle(color: foreground, fontWeight: FontWeight.w600),
       ),
-      subtitle: Text(translate(description), style: TextStyle(color: muted)),
+      subtitle: Text(
+        translate(description),
+        style: TextStyle(color: muted),
+      ),
       trailing: Switch(
+
         value: value,
         activeThumbColor: accent,
         onChanged: onChanged,
@@ -433,27 +477,37 @@ class _ColorPreference extends StatelessWidget {
   Widget build(BuildContext context) {
     final translate = CarePulseScope.of(context).translate;
     return ListTile(
+
       contentPadding: const EdgeInsets.symmetric(horizontal: 8),
       title: Text(
+
         translate(label),
         style: TextStyle(color: foreground, fontWeight: FontWeight.w600),
       ),
-      subtitle: Text(translate(description), style: TextStyle(color: muted)),
+      subtitle: Text(
+        translate(description),
+        style: TextStyle(color: muted),
+      ),
       trailing: InkWell(
+
         onTap: () async {
           final color = await showDialog<Color>(
             context: context,
             builder: (context) => AlertDialog(
+
               title: Text(translate(label)),
               content: Wrap(
+
                 spacing: 12,
                 runSpacing: 12,
                 children: [
                   for (final color in palette)
                     InkWell(
+
                       onTap: () => Navigator.pop(context, color),
                       borderRadius: BorderRadius.circular(24),
                       child: Container(
+
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
@@ -472,6 +526,7 @@ class _ColorPreference extends StatelessWidget {
               ),
               actions: [
                 TextButton(
+
                   onPressed: () => Navigator.pop(context),
                   child: Text(translate('Cancel')),
                 ),
@@ -482,6 +537,7 @@ class _ColorPreference extends StatelessWidget {
         },
         borderRadius: BorderRadius.circular(8),
         child: Container(
+
           width: 48,
           height: 36,
           decoration: BoxDecoration(
@@ -490,6 +546,7 @@ class _ColorPreference extends StatelessWidget {
             border: Border.all(color: foreground.withValues(alpha: 0.5)),
           ),
           child: Icon(
+
             Icons.color_lens_outlined,
             color: value.computeLuminance() > 0.5
                 ? Colors.black54

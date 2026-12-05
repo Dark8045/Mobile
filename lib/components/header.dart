@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../data.dart';
 
 class CarePulseHeader extends StatelessWidget {
   const CarePulseHeader({required this.onNavigate, super.key});
@@ -18,12 +19,14 @@ class CarePulseHeader extends StatelessWidget {
     final isHome = state.currentPath == '/';
 
     return AnimatedBuilder(
+
       animation: state,
       builder: (context, _) {
         final foreground = state.darkMode
             ? const Color(0xFFF5EADB)
             : const Color(0xFF172638);
         return Container(
+
           decoration: BoxDecoration(
             color: state.headerColor.withValues(alpha: isHome ? 0.72 : 0.96),
             border: Border(
@@ -41,16 +44,20 @@ class CarePulseHeader extends StatelessWidget {
           ),
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Stack(
+
             alignment: Alignment.center,
             children: [
               Align(
+
                 alignment: AlignmentDirectional.centerStart,
                 child: IconButton(
+
                   tooltip: state.translate(
                     state.isNavVisible ? 'Close navigation' : 'Open navigation',
                   ),
                   onPressed: state.toggleNav,
                   icon: Icon(
+
                     state.isNavVisible ? Icons.close : Icons.menu,
                     color: foreground,
                   ),
@@ -66,9 +73,12 @@ class CarePulseHeader extends StatelessWidget {
                 ),
               ),
               IgnorePointer(
+
                 child: FittedBox(
+
                   fit: BoxFit.scaleDown,
                   child: Text(
+
                     'CarePulse',
                     style: TextStyle(
                       color: state.accentColor,
@@ -89,34 +99,73 @@ class CarePulseHeader extends StatelessWidget {
                 ),
               ),
               Align(
+
                 alignment: AlignmentDirectional.centerEnd,
                 child: Row(
+
                   mainAxisSize: MainAxisSize.min,
                   textDirection: state.isRtl
                       ? TextDirection.rtl
                       : TextDirection.ltr,
                   children: [
-                    IconButton(
-                      tooltip: state.translate('Notifications'),
-                      onPressed: () => onNavigate('/notifications'),
-                      icon: const Icon(Icons.notifications_none),
-                      color: foreground,
-                    ),
-                    if (isHome)
-                      IconButton(
-                        tooltip: state.translate(
-                          state.isViewLocked ? 'Lock view' : 'Unlock view',
-                        ),
-                        onPressed: state.toggleViewLock,
-                        icon: Icon(
-                          state.isViewLocked ? Icons.lock : Icons.lock_open,
+                    ValueListenableBuilder<List<CareNotification>>(
+                      valueListenable: CareNotificationStore.notifications,
+                      builder: (context, notifications, _) {
+                        final unreadCount = notifications
+                            .where((notification) => !notification.isRead)
+                            .length;
+                        return IconButton(
+
+                          tooltip: state.translate('Notifications'),
+                          onPressed: () => onNavigate('/notifications'),
+                          icon: Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              const Icon(Icons.notifications_none),
+                              if (unreadCount > 0)
+                                PositionedDirectional(
+                                  top: -6,
+                                  end: -8,
+                                  child: Container(
+                                    constraints: const BoxConstraints(
+                                      minWidth: 18,
+                                      minHeight: 18,
+                                    ),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 4,
+                                    ),
+                                    decoration: const BoxDecoration(
+                                      color: Color(0xFFD85D4C),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Semantics(
+                                      label:
+                                          '$unreadCount ${state.translate('unread')}',
+                                      child: Text(
+                                        unreadCount > 99
+                                            ? '99+'
+                                            : '$unreadCount',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
                           color: foreground,
-                        ),
-                      ),
+                        );
+                      },
+                    ),
                     if (user != null)
                       Padding(
                         padding: const EdgeInsetsDirectional.only(start: 4),
                         child: IconButton(
+
                           tooltip: '${user.firstName} ${user.lastName}',
                           onPressed: () => onNavigate(
                             '/dashboard/${user.roleName.toLowerCase()}',
@@ -126,6 +175,7 @@ class CarePulseHeader extends StatelessWidget {
                             foregroundColor: foreground,
                           ),
                           icon: Text(
+
                             initials.isEmpty ? '?' : initials,
                             style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
